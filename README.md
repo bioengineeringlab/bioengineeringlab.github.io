@@ -3,6 +3,7 @@
 Academic website for the **Bioengineering Lab** (Department of Chemical Engineering, Loughborough University), built with **Astro 5**, **Preact**, **Tailwind CSS v4**, and **Pagefind** static search.
 
 **Research Identity:** Systems Biology · Bioinformatics · Synthetic Biology · Metabolic Engineering
+**Live Website:** [bioengineeringlab.github.io](https://bioengineeringlab.github.io/)
 **Official GitHub Portal:** [github.com/bioengineeringlab](https://github.com/bioengineeringlab)
 
 ## Features
@@ -48,7 +49,7 @@ Academic website for the **Bioengineering Lab** (Department of Chemical Engineer
 ```sh
 npm install
 npm test          # Run content integrity & regression checks
-npm run dev       # Local dev server at http://localhost:4321/metabolic_lab_website
+npm run dev       # Local dev server at http://localhost:4321
 npm run build     # Builds static site to dist/ and generates Pagefind search index
 npm run preview   # Previews the production build locally
 ```
@@ -63,13 +64,9 @@ To submit directly via a form service (e.g., Formspree or Web3Forms), set the en
 PUBLIC_CONTACT_ENDPOINT=https://formspree.io/f/your-form-id
 ```
 
-## Transferring Hosting to `bioengineeringlab`
+## Deployment
 
-This repository currently deploys to `https://Tamoghna12.github.io/metabolic_lab_website`. If transferred to the `bioengineeringlab` GitHub organisation (`https://bioengineeringlab.github.io`), update:
-
-1. `site` and `base` in `astro.config.mjs`
-2. The `Sitemap:` URL in `public/robots.txt`
-3. `repository-code` in `CITATION.cff`
+Pushes to `main` automatically run content integrity checks, build the static site with Pagefind search indexing, and deploy to [https://bioengineeringlab.github.io/](https://bioengineeringlab.github.io/) via GitHub Actions (`.github/workflows/deploy.yml`).
 
 ## Adding Content
 

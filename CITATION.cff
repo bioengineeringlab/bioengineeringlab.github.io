@@ -11,7 +11,7 @@ authors:
     given-names: Tamoghna
     affiliation: Department of Chemical Engineering, Loughborough University
     email: t.das@lboro.ac.uk
-repository-code: bioengineeringlab/bioengineeringlab.github.io
+repository-code: https://github.com/bioengineeringlab/bioengineeringlab.github.io
 url: https://bioengineeringlab.github.io/
 license: MIT
 keywords:
