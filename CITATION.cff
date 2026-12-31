@@ -11,8 +11,8 @@ authors:
     given-names: Tamoghna
     affiliation: Department of Chemical Engineering, Loughborough University
     email: t.das@lboro.ac.uk
-repository-code: https://github.com/Tamoghna12/metabolic_lab_website
-url: https://github.com/bioengineeringlab
+repository-code: bioengineeringlab/bioengineeringlab.github.io
+url: https://bioengineeringlab.github.io/
 license: MIT
 keywords:
   - systems biology
