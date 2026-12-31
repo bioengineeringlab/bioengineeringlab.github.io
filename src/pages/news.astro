@@ -1,0 +1,130 @@
+---
+import { getCollection } from 'astro:content';
+import { Bell, ExternalLink } from 'lucide-preact';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+
+const baseUrl = import.meta.env.BASE_URL.replace(/\/$/, '');
+const resolveImage = (img?: string) =>
+    img ? (img.startsWith('http') ? img : `${baseUrl}/${img.replace(/^\//, '')}`) : null;
+
+const formatDate = (dateStr: string) => {
+    const parts = new Intl.DateTimeFormat('en-GB', {
+        day: 'numeric',
+        month: 'short',
+        year: 'numeric',
+        timeZone: 'UTC',
+    }).formatToParts(new Date(dateStr));
+    const get = (type: string) => parts.find(p => p.type === type)?.value ?? '';
+    const month = get('month').slice(0, 3);
+    return `${get('day')} ${month} ${get('year')}`;
+};
+
+const newsItems = await getCollection('news');
+const sortedNews = newsItems.sort((a, b) => new Date(b.data.date).getTime() - new Date(a.data.date).getTime());
+
+// Group by year
+const newsByYear: Record<string, typeof sortedNews> = {};
+sortedNews.forEach(item => {
+    const year = new Date(item.data.date).getUTCFullYear().toString();
+    if (!newsByYear[year]) newsByYear[year] = [];
+    newsByYear[year].push(item);
+});
+
+// Explicitly sort descending because JS iterates integer-like object keys ascending
+const sortedYearEntries = Object.entries(newsByYear).sort(([a], [b]) => Number(b) - Number(a));
+let globalIndex = 0;
+---
+
+<BaseLayout title="News" description="Latest updates, publications, and announcements from the Bioengineering Lab, Loughborough University.">
+    <Header />
+
+    <main id="main-content" class="py-16" data-pagefind-body>
+        <div class="max-container">
+            <!-- Page Header -->
+            <div class="section-header mb-14">
+                <span class="section-eyebrow">Updates</span>
+                <h1 class="text-4xl md:text-5xl font-bold font-display mb-4 tracking-tight">Lab <span class="accent-highlight">News</span> &amp; Events</h1>
+                <p class="text-lg text-text-secondary max-w-3xl mx-auto leading-relaxed">Latest announcements, peer-reviewed publications, conference presentations, and group milestones.</p>
+            </div>
+
+            <!-- Timeline -->
+            <div class="relative max-w-4xl mx-auto">
+                {/* Vertical line */}
+                <div class="absolute left-4 md:left-1/2 top-0 bottom-0 w-0.5 bg-border md:-translate-x-1/2" aria-hidden="true"></div>
+
+                {sortedYearEntries.map(([year, items]) => (
+                    <div class="mb-14 last:mb-0">
+                        {/* Year Badge */}
+                        <div class="relative flex items-center justify-start md:justify-center pl-10 md:pl-0 mb-8">
+                            <span class="bg-primary text-text-inverse text-sm font-bold px-5 py-1.5 rounded-full relative z-10 shadow-md">{year}</span>
+                        </div>
+
+                        {/* News Items for this Year */}
+                        <div class="space-y-8">
+                            {items.map((item) => {
+                                const isLeft = globalIndex % 2 === 0;
+                                const delay = globalIndex * 60;
+                                globalIndex += 1;
+                                const formattedDate = formatDate(item.data.date);
+                                const imgUrl = resolveImage(item.data.image);
+                                const linkHref = item.data.doi ? `https://doi.org/${item.data.doi}` : item.data.url;
+                                const linkLabel = item.data.doi ? 'View DOI' : 'Learn more';
+
+                                return (
+                                    <article class="relative flex flex-col md:flex-row reveal" style={`transition-delay: ${delay}ms`}>
+                                        {/* Timeline Dot */}
+                                        <div class="absolute left-4 md:left-1/2 w-3.5 h-3.5 bg-primary rounded-full border-4 border-background -translate-x-1/2 z-10 top-7" aria-hidden="true"></div>
+
+                                        {/* Content Card */}
+                                        <div class={`w-full pl-10 md:w-1/2 ${isLeft ? 'md:pl-0 md:pr-10 md:text-right' : 'md:pr-0 md:pl-10 md:ml-auto'}`}>
+                                            <div class="card-surface p-6 group hover:-translate-y-1 transition-all duration-300">
+                                                {imgUrl && (
+                                                    <div class="mb-4 rounded-xl overflow-hidden">
+                                                        <img src={imgUrl} alt={item.data.title} class="w-full h-44 object-cover group-hover:scale-105 transition-transform duration-500" loading="lazy" />
+                                                    </div>
+                                                )}
+                                                <time class="text-xs font-semibold text-primary uppercase tracking-wider">{formattedDate}</time>
+                                                <h2 class="text-lg font-bold font-display mt-2 mb-2 group-hover:text-primary transition-colors leading-snug">{item.data.title}</h2>
+                                                <p class="text-text-secondary text-sm leading-relaxed">{item.data.summary}</p>
+                                                {item.data.authors && (
+                                                    <p class="text-text-tertiary text-xs mt-3 italic">{item.data.authors}</p>
+                                                )}
+                                                {linkHref && (
+                                                    <div class={`mt-3 ${isLeft ? 'md:flex md:justify-end' : ''}`}>
+                                                        <a
+                                                            href={linkHref}
+                                                            target="_blank"
+                                                            rel="noopener noreferrer"
+                                                            class="inline-flex items-center gap-1 text-xs font-semibold text-primary hover:underline"
+                                                        >
+                                                            {linkLabel}
+                                                            <ExternalLink size={12} aria-hidden="true" />
+                                                        </a>
+                                                    </div>
+                                                )}
+                                            </div>
+                                        </div>
+                                    </article>
+                                );
+                            })}
+                        </div>
+                    </div>
+                ))}
+            </div>
+
+            <!-- Stay Updated CTA -->
+            <section class="mt-20 card-surface p-10 text-center bg-gradient-to-br from-primary/5 to-accent/5 border-primary/15 max-w-4xl mx-auto">
+                <div class="w-14 h-14 rounded-2xl bg-primary/10 text-primary flex items-center justify-center mx-auto mb-5">
+                    <Bell size={28} aria-hidden="true" />
+                </div>
+                <h2 class="text-2xl font-bold font-display mb-3">Stay Updated</h2>
+                <p class="text-text-secondary max-w-xl mx-auto mb-6 text-sm">Interested in our latest research updates or collaborating with the lab? Reach out directly.</p>
+                <a href={`${baseUrl}/#contact`} class="pill-button">Contact Us</a>
+            </section>
+        </div>
+    </main>
+
+    <Footer />
+</BaseLayout>

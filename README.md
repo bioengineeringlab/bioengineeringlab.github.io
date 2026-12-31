@@ -1,42 +1,83 @@
-# BioAI Lab Website
+# Bioengineering Lab Website
 
-An academic website template for the BioAI Lab featuring modular components, JSON-driven content, a Tailwind-inspired glassmorphic design system, and optional Node.js backend integration.
+Academic website for the **Bioengineering Lab** (Department of Chemical Engineering, Loughborough University), built with **Astro 5**, **Preact**, **Tailwind CSS v4**, and **Pagefind** static search.
 
-## Getting Started
+**Research Identity:** Systems Biology · Bioinformatics · Synthetic Biology · Metabolic Engineering
+**Official GitHub Portal:** [github.com/bioengineeringlab](https://github.com/bioengineeringlab)
 
-1. Install dependencies:
-   ```bash
-   npm install
-   ```
-2. Run the development server (optional backend):
-   ```bash
-   npm run dev
-   ```
-3. Open `index.html` in a browser or serve the project using your preferred static server.
+## Features
 
-## Deployment
+- **Static-first multi-page architecture**: Home, About (mission, 3 core themes, collaborators & affiliations), Research & Open Science (projects, computational stack, FAIR standards), Team (individual profiles with GitHub, Google Scholar, LinkedIn & Loughborough links), Publications (18 peer-reviewed journal articles, 2010–2026), News timeline, and branded `404` page.
+- **Type-safe Content Collections**: Markdown collections validated via Zod in `src/content.config.ts` (`projects`, `publications`, `team`, `news`).
+- **Publications explorer**: Live search, year filter with counts, expandable abstracts, topic tags, DOI links, Loughborough University central database link, and one-click BibTeX copy with accessible confirmation.
+- **Global search**: Client-side full-text search powered by Pagefind (`Ctrl+K` / `Cmd+K`) with focus trap and focus restoration.
+- **Dark mode**: Flash-free theme initialization respecting system preferences and `localStorage` (`bioeng-theme` with migration fallback from the previous key).
+- **Contact form**: Supports an optional form backend via `PUBLIC_CONTACT_ENDPOINT`; otherwise opens a pre-filled email draft to `a.islam@lboro.ac.uk` with a one-click copy fallback so inquiries are never lost.
+- **SEO & Accessibility**: `en-GB` locale, canonical URLs, Open Graph / Twitter Card metadata, `ResearchOrganization` JSON-LD with `sameAs` links, sitemap, `robots.txt`, skip link, CSP meta policy, and `prefers-reduced-motion` support.
+- **Content Integrity CI**: Built-in `node:test` suite verifying branding, team roster, verified profile links, unique publication DOIs, icon hygiene, and dark-mode contrast regressions before deployment.
 
-### GitHub Pages
+## Research Team
 
-This repository includes a GitHub Actions workflow that publishes the site to GitHub Pages.
-
-1. Ensure the default branch is named `main` (or update `.github/workflows/pages.yml` to match your branch).
-2. In the repository settings on GitHub, enable **Pages** and set the source to **GitHub Actions**.
-3. Push changes to the `main` branch (or trigger the workflow manually with **Run workflow**).
-4. The workflow uploads the entire repository as a static artifact and publishes it to GitHub Pages. Your site will be available at the URL reported in the workflow summary.
-
-For alternative hosting environments or running the optional API server, see `docs/DEPLOYMENT.md`.
-
-## Front-end design language
-
-- The site loads reusable HTML components at runtime and hydrates them with JSON data (news, projects, team, testimonials, publications).
-- Tailwind CSS Play CDN powers utility spacing (`py-24`, etc.), while bespoke CSS in `css/` provides the glassmorphism palette, reveal animations, and component styling used for dynamic content.
-- Intersection Observer-based reveal animations and keyword rotators live in `js/main.js`; search results are debounced in `js/search.js`.
+- **Dr Ahsan Islam** — Principal Investigator (Senior Lecturer in Biochemical Engineering)
+- **Dr Supreeta Vijayakumar** — Postdoctoral Researcher (Computational Bioengineering, Genome-Scale Modelling)
+- **Tamoghna Das** — PhD Researcher (Computational Bioengineering, AI/ML & Cell Factory Modelling)
 
 ## Project Structure
 
-Refer to the repository tree for directories including styles, scripts, HTML components, JSON data, static assets, backend server files, documentation, and tests.
+```text
+/
+├── public/                 # Static assets (favicon.svg, robots.txt, images/og-image.png)
+├── src/
+│   ├── components/         # Astro layout components & Preact interactive islands
+│   │   ├── forms/          # ContactForm.jsx
+│   │   └── ui/             # DarkModeToggle.jsx, PublicationList.jsx
+│   ├── content/            # Markdown collections (projects, publications, team, news)
+│   ├── content.config.ts   # Zod schemas & Astro 5 glob loaders
+│   ├── layouts/            # BaseLayout.astro (SEO, CSP, ClientRouter, search modal)
+│   ├── pages/              # File-based routes (incl. 404.astro)
+│   └── styles/             # Tailwind v4 entry, component styles, animations, dark mode
+├── tests/unit/             # Node built-in content integrity tests
+├── .github/workflows/      # GitHub Pages CI/CD (runs npm test && npm run build)
+├── CITATION.cff            # Machine-readable software citation metadata
+├── LICENSE                 # MIT License
+└── astro.config.mjs        # Astro + Preact + Sitemap + Tailwind Vite plugin config
+```
 
-## Contributing
+## Development
 
-Please read `docs/CONTRIBUTING.md` for contribution guidelines.
+```sh
+npm install
+npm test          # Run content integrity & regression checks
+npm run dev       # Local dev server at http://localhost:4321/metabolic_lab_website
+npm run build     # Builds static site to dist/ and generates Pagefind search index
+npm run preview   # Previews the production build locally
+```
+
+## Optional Contact Form Backend
+
+By default, submitting the contact form prepares a pre-filled `mailto:` email draft (plus a copy button) so no messages are ever silently dropped on a static host.
+
+To submit directly via a form service (e.g., Formspree or Web3Forms), set the environment variable at build time:
+
+```sh
+PUBLIC_CONTACT_ENDPOINT=https://formspree.io/f/your-form-id
+```
+
+## Transferring Hosting to `bioengineeringlab`
+
+This repository currently deploys to `https://Tamoghna12.github.io/metabolic_lab_website`. If transferred to the `bioengineeringlab` GitHub organisation (`https://bioengineeringlab.github.io`), update:
+
+1. `site` and `base` in `astro.config.mjs`
+2. The `Sitemap:` URL in `public/robots.txt`
+3. `repository-code` in `CITATION.cff`
+
+## Adding Content
+
+- **Publications**: Add a `.md` file under `src/content/publications/` with `title`, `authors`, `venue`, `year`, `doi`, and optional `abstract`, `tags`.
+- **Projects**: Add a `.md` file under `src/content/projects/` with `title`, `summary`, `status`, `featured`, and optional `theme`, `doi`, `repo`, `image`.
+- **Team**: Add a `.md` file under `src/content/team/` with `name`, `role`, `title`, `bio`, `order`, and optional `email`, `website`, `github`, `scholar`, `orcid`, `linkedin`, `image`, `qualifications`, `achievements`, `researchFocus`.
+- **News**: Add a `.md` file under `src/content/news/` with `title`, `summary`, `date` (`YYYY-MM-DD`), and optional `authors`, `doi`, `url`, `image`.
+
+## Open Science & Licence
+
+Source code is released under the [MIT License](LICENSE). See [CITATION.cff](CITATION.cff) for citation metadata.

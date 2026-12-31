@@ -1,0 +1,35 @@
+---
+const baseUrl = import.meta.env.BASE_URL.replace(/\/$/, '');
+---
+<section class="hero" id="overview">
+    <div class="hero-container">
+        <div class="hero-background" id="hero-background"></div>
+        <div class="hero-content">
+            <div class="hero-main">
+                <p class="section-eyebrow mb-6 inline-flex">Department of Chemical Engineering · Loughborough University</p>
+                <h1 class="hero-title">
+                    <span class="accent-highlight">Bioengineering Lab</span>
+                </h1>
+                <p class="text-sm sm:text-base font-semibold tracking-wide text-primary mb-6">
+                    Systems Biology · Bioinformatics · Synthetic Biology · Metabolic Engineering
+                </p>
+                <p class="hero-description">
+                    We integrate systems biology, bioinformatics, machine learning, and synthetic biology to design, model, and optimise microbial cell factories for sustainable bioprocessing.
+                </p>
+                <div class="hero-actions">
+                    <a href={`${baseUrl}/research`} class="hero-button primary">Explore Research</a>
+                    <a href={`${baseUrl}/#contact`} class="hero-button secondary">Collaborate With Us</a>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<style>
+    .hero {
+        min-height: 75vh;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+    }
+</style>

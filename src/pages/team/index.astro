@@ -1,0 +1,103 @@
+---
+import { getCollection } from 'astro:content';
+import { Microscope } from 'lucide-preact';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Header from '../../components/Header.astro';
+import Footer from '../../components/Footer.astro';
+
+const baseUrl = import.meta.env.BASE_URL.replace(/\/$/, '');
+const teamMembers = await getCollection('team');
+const sortedTeam = teamMembers.sort((a, b) => (a.data.order || 0) - (b.data.order || 0));
+
+const initialsFor = (name: string) =>
+  name
+    .replace(/^Dr\.?\s+/i, '')
+    .split(/\s+/)
+    .filter(Boolean)
+    .slice(0, 2)
+    .map(part => part[0].toUpperCase())
+    .join('');
+---
+
+<BaseLayout title="Team" description="Meet the researchers of the Bioengineering Lab at Loughborough University.">
+    <Header />
+
+    <main id="main-content" class="py-16" data-pagefind-body>
+        <div class="max-container">
+            <!-- Page Header -->
+            <div class="section-header mb-12">
+                <span class="section-eyebrow">Our People</span>
+                <h1 class="text-4xl md:text-5xl font-bold font-display mb-4 tracking-tight">Meet the <span class="accent-highlight">Bioengineering Lab</span> Team</h1>
+                <p class="text-lg text-text-secondary max-w-2xl mx-auto leading-relaxed">A multidisciplinary group in the Department of Chemical Engineering at Loughborough University working across systems biology, bioinformatics, synthetic biology, and metabolic engineering.</p>
+            </div>
+
+            <!-- Team Grid (balanced 3 columns) -->
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8 mb-16">
+                {sortedTeam.map((member, index) => (
+                    <a href={`${baseUrl}/team/${member.id}`} class="team-profile-card card-surface p-8 flex flex-col items-center text-center group reveal" style={`transition-delay: ${index * 80}ms`}>
+                        <div class="w-32 h-32 rounded-full overflow-hidden mb-6 ring-4 ring-primary/10 group-hover:ring-primary/30 transition-all duration-300 shadow-md bg-primary-soft">
+                            {member.data.image ? (
+                                <img
+                                    src={member.data.image}
+                                    alt={member.data.name}
+                                    width="128"
+                                    height="128"
+                                    loading="lazy"
+                                    class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
+                                />
+                            ) : (
+                                <div class="w-full h-full flex items-center justify-center text-3xl font-bold font-display text-primary">
+                                    {initialsFor(member.data.name)}
+                                </div>
+                            )}
+                        </div>
+                        <h2 class="text-xl font-bold font-display mb-1 group-hover:text-primary transition-colors">{member.data.name}</h2>
+                        <p class="text-accent-dark dark:text-accent font-semibold text-sm mb-4">{member.data.role}</p>
+                        <p class="text-text-secondary text-sm leading-relaxed mb-5 line-clamp-3">{member.data.bio}</p>
+
+                        {member.data.researchFocus && member.data.researchFocus.length > 0 && (
+                            <div class="flex flex-wrap gap-1.5 mb-5 justify-center">
+                                {member.data.researchFocus.slice(0, 2).map(focus => (
+                                    <span class="text-xs font-medium px-2.5 py-1 rounded-full bg-primary/10 text-primary border border-primary/15">
+                                        {focus}
+                                    </span>
+                                ))}
+                                {member.data.researchFocus.length > 2 && (
+                                    <span class="text-xs font-medium px-2.5 py-1 rounded-full bg-surface-alt text-text-tertiary">
+                                        +{member.data.researchFocus.length - 2}
+                                    </span>
+                                )}
+                            </div>
+                        )}
+
+                        <div class="mt-auto pt-4 border-t border-border w-full">
+                            <span class="text-primary text-sm font-semibold group-hover:underline">View Full Profile →</span>
+                        </div>
+                    </a>
+                ))}
+            </div>
+
+            <!-- Join Us CTA -->
+            <section class="card-surface p-12 text-center bg-gradient-to-br from-primary/5 to-accent/5 border-primary/15 max-w-4xl mx-auto">
+                <div class="w-16 h-16 rounded-2xl bg-primary/10 text-primary flex items-center justify-center mx-auto mb-6">
+                    <Microscope size={32} aria-hidden="true" />
+                </div>
+                <h2 class="text-3xl font-bold font-display mb-4">Join Our Team</h2>
+                <p class="text-text-secondary max-w-2xl mx-auto mb-8 leading-relaxed">We welcome enquiries from prospective PhD students, postdoctoral fellows, and collaborators working at the interface of metabolic engineering, synthetic biology, and computational modelling.</p>
+                <div class="flex flex-wrap gap-4 justify-center">
+                    <a href={`${baseUrl}/#contact`} class="pill-button">Contact Us</a>
+                    <a href={`${baseUrl}/research`} class="pill-button secondary">View Our Research</a>
+                </div>
+            </section>
+        </div>
+    </main>
+
+    <Footer />
+</BaseLayout>
+
+<style>
+    .team-profile-card:hover {
+        transform: translateY(-6px);
+        box-shadow: var(--shadow-lg);
+    }
+</style>

@@ -1,0 +1,85 @@
+---
+interface Props {
+  title?: string;
+  description?: string;
+  image?: string;
+  canonicalURL?: string;
+  type?: string;
+}
+
+const baseUrl = import.meta.env.BASE_URL.replace(/\/$/, '');
+
+const {
+  title,
+  description = "The Bioengineering Lab at Loughborough University integrates systems biology, bioinformatics, machine learning, and synthetic biology to design, model, and optimise microbial cell factories for sustainable bioprocessing.",
+  image = "/images/og-image.png",
+  canonicalURL = new URL(Astro.url.pathname, Astro.site).href,
+  type = "website",
+} = Astro.props;
+
+const siteTitle = "Bioengineering Lab";
+const fullTitle = title ? `${title} | ${siteTitle}` : siteTitle;
+const resolvedImagePath = image.startsWith('http')
+  ? image
+  : `${baseUrl}/${image.replace(/^\//, '')}`;
+const ogImageURL = new URL(resolvedImagePath, Astro.site).href;
+
+const jsonLd = {
+  "@context": "https://schema.org",
+  "@type": "ResearchOrganization",
+  name: "Bioengineering Lab",
+  description,
+  url: new URL(`${baseUrl}/`, Astro.site).href,
+  email: "a.islam@lboro.ac.uk",
+  sameAs: [
+    "https://github.com/bioengineeringlab",
+    "https://www.lboro.ac.uk/departments/chemical/staff/ahsan-islam/",
+    "https://scholar.google.co.uk/citations?user=5YyHS5MAAAAJ&hl=en",
+    "https://orcid.org/0009-0004-9627-3915",
+  ],
+  parentOrganization: {
+    "@type": "CollegeOrUniversity",
+    name: "Loughborough University",
+    department: "Department of Chemical Engineering",
+    url: "https://www.lboro.ac.uk/departments/chemical/",
+  },
+  address: {
+    "@type": "PostalAddress",
+    addressLocality: "Loughborough",
+    addressCountry: "GB",
+  },
+};
+---
+
+<!-- Global Metadata -->
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<link rel="icon" type="image/svg+xml" href={`${baseUrl}/favicon.svg`} />
+<link rel="sitemap" href={`${baseUrl}/sitemap-index.xml`} />
+<meta name="generator" content={Astro.generator} />
+
+<!-- Canonical URL -->
+<link rel="canonical" href={canonicalURL} />
+
+<!-- Primary Meta Tags -->
+<title>{fullTitle}</title>
+<meta name="title" content={fullTitle} />
+<meta name="description" content={description} />
+
+<!-- Open Graph / Facebook -->
+<meta property="og:type" content={type} />
+<meta property="og:url" content={canonicalURL} />
+<meta property="og:title" content={fullTitle} />
+<meta property="og:description" content={description} />
+<meta property="og:image" content={ogImageURL} />
+<meta property="og:site_name" content={siteTitle} />
+
+<!-- Twitter -->
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:url" content={canonicalURL} />
+<meta name="twitter:title" content={fullTitle} />
+<meta name="twitter:description" content={description} />
+<meta name="twitter:image" content={ogImageURL} />
+
+<!-- Structured Data -->
+<script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
