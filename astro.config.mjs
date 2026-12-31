@@ -5,8 +5,7 @@ import tailwindcss from '@tailwindcss/vite';
 
 // https://astro.build/config
 export default defineConfig({
-  site: 'https://Tamoghna12.github.io',
-  base: '/metabolic_lab_website',
+  site: 'https://bioengineeringlab.github.io',
   integrations: [preact(), sitemap()],
   vite: {
     plugins: [tailwindcss()],
