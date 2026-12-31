@@ -24,6 +24,6 @@ researchFocus:
 order: 2
 ---
 
-Tamoghna Das is a PhD Researcher in the Bioengineering Lab in the Department of Chemical Engineering at Loughborough University. Drawing on postgraduate training in both biochemical engineering (UCL) and data science (University of East Anglia), his work integrates AI/ML methods, multivariate data analysis, and genome-scale modelling to understand cellular behaviour and optimise bioprocess and cell factory performance.
+Tamoghna Das is a PhD Researcher in the Integrated Systems for Life Science and Advanced Metabolism Laboratory in the Department of Chemical Engineering at Loughborough University. Drawing on postgraduate training in both biochemical engineering (UCL) and data science (University of East Anglia), his work integrates AI/ML methods, multivariate data analysis, and genome-scale modelling to understand cellular behaviour and optimise bioprocess and cell factory performance.
 
 In 2025, he presented his systems-level metabolic modelling and pan-genome analysis of *Clostridium botulinum* at both the 49th Federation of European Biochemical Societies (FEBS) Congress in Istanbul and the IChemE Chemical Engineering Day (ChemEngDay) UK Conference in Sheffield.

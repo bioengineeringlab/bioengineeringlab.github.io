@@ -2,7 +2,7 @@
 name: "Dr Ahsan Islam"
 role: "Principal Investigator"
 title: "Senior Lecturer in Biochemical Engineering"
-bio: "Principal Investigator of the Bioengineering Lab at Loughborough University, specialising in systems biology, metabolic engineering, synthetic biology, and sustainable bioprocessing."
+bio: "Principal Investigator of the Integrated Systems for Life Science and Advanced Metabolism Laboratory at Loughborough University, specialising in systems biology, metabolic engineering, synthetic biology, and sustainable bioprocessing."
 email: "a.islam@lboro.ac.uk"
 website: "https://www.lboro.ac.uk/departments/chemical/staff/ahsan-islam/"
 github: "https://github.com/bioengineeringlab"
@@ -31,7 +31,7 @@ researchFocus:
 order: 0
 ---
 
-Dr Ahsan Islam leads the Bioengineering Lab in the Department of Chemical Engineering at Loughborough University. Before joining Loughborough as Lecturer in 2017 (promoted to Senior Lecturer in 2022), he conducted postdoctoral research in metabolic engineering and synthetic biology at MIT with Professors Gregory Stephanopoulos and Kristala L. J. Prather, following doctoral training in genome-scale metabolic modelling and bioinformatics at the University of Toronto with Professors Radhakrishnan Mahadevan and Elizabeth Edwards.
+Dr Ahsan Islam leads the Integrated Systems for Life Science and Advanced Metabolism Laboratory in the Department of Chemical Engineering at Loughborough University. Before joining Loughborough as Lecturer in 2017 (promoted to Senior Lecturer in 2022), he conducted postdoctoral research in metabolic engineering and synthetic biology at MIT with Professors Gregory Stephanopoulos and Kristala L. J. Prather, following doctoral training in genome-scale metabolic modelling and bioinformatics at the University of Toronto with Professors Radhakrishnan Mahadevan and Elizabeth Edwards.
 
 His group combines constraint-based modelling, bioinformatics, comparative genomics, and synthetic biology to design and optimise microbial cell factories for sustainable chemical production, C1-gas valorisation, and environmental bioremediation.
 

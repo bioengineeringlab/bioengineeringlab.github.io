@@ -10,7 +10,7 @@ const allPublications = await getCollection('publications');
 const sortedPublications = allPublications.sort((a, b) => b.data.year - a.data.year);
 ---
 
-<BaseLayout title="Publications" description="Peer-reviewed journal publications from the Bioengineering Lab, Loughborough University.">
+<BaseLayout title="Publications" description="Peer-reviewed journal publications from the Integrated Systems for Life Science and Advanced Metabolism Laboratory, Loughborough University.">
     <Header />
 
     <main id="main-content" data-pagefind-body>
@@ -20,7 +20,7 @@ const sortedPublications = allPublications.sort((a, b) => b.data.year - a.data.y
                 <span class="section-eyebrow mb-6 inline-flex">Research Output</span>
                 <h1 class="text-4xl md:text-5xl font-bold font-display mb-6 tracking-tight">Peer-Reviewed <span class="accent-highlight">Publications</span></h1>
                 <p class="text-lg md:text-xl text-text-secondary max-w-3xl mx-auto leading-relaxed mb-6">
-                    Journal articles from the Bioengineering Lab spanning genome-scale metabolic modelling, synthetic biology, C1-gas fermentation, and environmental microbiology.
+                    Journal articles from the Integrated Systems for Life Science and Advanced Metabolism Laboratory spanning genome-scale metabolic modelling, synthetic biology, C1-gas fermentation, and environmental microbiology.
                 </p>
                 <div class="flex flex-wrap gap-4 justify-center">
                     <a

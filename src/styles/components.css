@@ -40,19 +40,19 @@
     .hero-content {
         position: relative;
         z-index: 1;
-        text-align: center;
-        padding: 5rem 0;
-        max-width: 860px;
+        text-align: inherit;
+        padding: 0;
+        max-width: none;
         margin: 0 auto;
     }
 
     .hero-title {
         font-family: var(--font-display);
-        font-size: clamp(2.5rem, 5.5vw, 4.5rem);
+        font-size: clamp(1.75rem, 3.2vw, 2.8rem);
         font-weight: 700;
-        line-height: 1.08;
-        margin: 0 0 1.5rem 0;
-        letter-spacing: -0.03em;
+        line-height: 1.15;
+        margin: 0 0 1.25rem 0;
+        letter-spacing: -0.025em;
         color: var(--color-text);
         animation: fadeInUp 0.7s ease-out;
     }
@@ -70,12 +70,18 @@
     }
 
     .hero-description {
-        font-size: clamp(1.05rem, 1.8vw, 1.25rem);
+        font-size: clamp(1rem, 1.5vw, 1.15rem);
         line-height: 1.7;
         color: var(--color-text-secondary);
-        max-width: 680px;
-        margin: 0 auto 2.5rem;
+        max-width: 620px;
+        margin: 0 auto 2rem;
         animation: fadeInUp 0.7s ease-out 0.15s both;
+    }
+
+    @media (min-width: 1024px) {
+        .hero-description {
+            margin-left: 0;
+        }
     }
 
     .hero-actions {
@@ -130,10 +136,6 @@
     }
 
     @media (max-width: 640px) {
-        .hero-content {
-            padding: 3.5rem 0;
-        }
-
         .hero-actions {
             flex-direction: column;
             align-items: stretch;

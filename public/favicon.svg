@@ -1,24 +1,29 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none">
   <defs>
     <linearGradient id="bg" x1="0" y1="0" x2="64" y2="64" gradientUnits="userSpaceOnUse">
-      <stop offset="0%" stop-color="#1e5f4b"/>
-      <stop offset="100%" stop-color="#2d7a64"/>
+      <stop offset="0%" stop-color="#144336"/>
+      <stop offset="100%" stop-color="#1e5f4b"/>
     </linearGradient>
-    <linearGradient id="accent" x1="16" y1="16" x2="48" y2="48" gradientUnits="userSpaceOnUse">
+    <linearGradient id="flux" x1="16" y1="20" x2="48" y2="44" gradientUnits="userSpaceOnUse">
       <stop offset="0%" stop-color="#7ce0bf"/>
       <stop offset="100%" stop-color="#f09c5a"/>
     </linearGradient>
   </defs>
   <rect width="64" height="64" rx="16" fill="url(#bg)"/>
-  <!-- Connected molecular / neural node motif -->
-  <line x1="20" y1="22" x2="44" y2="20" stroke="#7ce0bf" stroke-width="2.5" stroke-linecap="round" opacity="0.75"/>
-  <line x1="20" y1="22" x2="32" y2="44" stroke="url(#accent)" stroke-width="2.5" stroke-linecap="round" opacity="0.85"/>
-  <line x1="44" y1="20" x2="32" y2="44" stroke="#f09c5a" stroke-width="2.5" stroke-linecap="round" opacity="0.85"/>
-  <line x1="20" y1="22" x2="32" y2="30" stroke="#ffffff" stroke-width="1.8" opacity="0.5"/>
-  <line x1="44" y1="20" x2="32" y2="30" stroke="#ffffff" stroke-width="1.8" opacity="0.5"/>
-  <line x1="32" y1="44" x2="32" y2="30" stroke="#ffffff" stroke-width="1.8" opacity="0.5"/>
-  <circle cx="20" cy="22" r="5" fill="#7ce0bf"/>
-  <circle cx="44" cy="20" r="5" fill="#f09c5a"/>
-  <circle cx="32" cy="44" r="5" fill="#ffffff"/>
-  <circle cx="32" cy="30" r="3.5" fill="#e6f7f1"/>
+  <!-- Cell-factory rounded capsule membrane -->
+  <rect x="9" y="15" width="46" height="34" rx="17" stroke="#7ce0bf" stroke-width="2.2" stroke-opacity="0.7" fill="#0f2d24" fill-opacity="0.45"/>
+  <!-- Substrate influx and product efflux flux lines -->
+  <line x1="6" y1="32" x2="20" y2="32" stroke="#7ce0bf" stroke-width="2.4" stroke-linecap="round"/>
+  <line x1="44" y1="32" x2="58" y2="32" stroke="#f09c5a" stroke-width="2.4" stroke-linecap="round"/>
+  <!-- Cyclic core metabolic pathway ring -->
+  <circle cx="32" cy="32" r="10.5" stroke="url(#flux)" stroke-width="2.4" stroke-dasharray="14 5" stroke-linecap="round"/>
+  <!-- Directional flux chevrons -->
+  <path d="M16.5 29.2L19.8 32L16.5 34.8" stroke="#7ce0bf" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M51 29.2L54.3 32L51 34.8" stroke="#f09c5a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Metabolite / enzymatic pathway nodes -->
+  <circle cx="21.5" cy="32" r="3.4" fill="#7ce0bf"/>
+  <circle cx="32" cy="21.5" r="3.2" fill="#ffffff"/>
+  <circle cx="42.5" cy="32" r="3.6" fill="#f09c5a"/>
+  <circle cx="32" cy="42.5" r="3" fill="#e6f7f1"/>
+  <circle cx="32" cy="32" r="2.2" fill="#7ce0bf" fill-opacity="0.85"/>
 </svg>

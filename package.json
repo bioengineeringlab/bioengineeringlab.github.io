@@ -1,7 +1,7 @@
 {
   "name": "bioengineering-lab",
   "version": "1.0.0",
-  "description": "Academic website for the Bioengineering Lab (Department of Chemical Engineering, Loughborough University) built with Astro and Preact",
+  "description": "Academic website for the Integrated Systems for Life Science and Advanced Metabolism Laboratory (Department of Chemical Engineering, Loughborough University) built with Astro and Preact",
   "type": "module",
   "scripts": {
     "dev": "astro dev",

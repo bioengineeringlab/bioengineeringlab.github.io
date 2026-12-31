@@ -4,22 +4,39 @@ const baseUrl = import.meta.env.BASE_URL.replace(/\/$/, '');
 <section class="hero" id="overview">
     <div class="hero-container">
         <div class="hero-background" id="hero-background"></div>
-        <div class="hero-content">
-            <div class="hero-main">
-                <p class="section-eyebrow mb-6 inline-flex">Department of Chemical Engineering · Loughborough University</p>
+        <div class="hero-content grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center py-14 lg:py-20">
+            <div class="hero-main lg:col-span-7 text-center lg:text-left">
+                <p class="section-eyebrow mb-5 inline-flex">Department of Chemical Engineering · Loughborough University</p>
                 <h1 class="hero-title">
-                    <span class="accent-highlight">Bioengineering Lab</span>
+                    <span class="accent-highlight">Integrated Systems for Life Science and Advanced Metabolism Laboratory</span>
                 </h1>
-                <p class="text-sm sm:text-base font-semibold tracking-wide text-primary mb-6">
+                <p class="text-sm sm:text-base font-semibold tracking-wide text-primary mb-5">
                     Systems Biology · Bioinformatics · Synthetic Biology · Metabolic Engineering
                 </p>
-                <p class="hero-description">
+                <p class="hero-description lg:mx-0">
                     We integrate systems biology, bioinformatics, machine learning, and synthetic biology to design, model, and optimise microbial cell factories for sustainable bioprocessing.
                 </p>
-                <div class="hero-actions">
+                <div class="hero-actions lg:justify-start">
                     <a href={`${baseUrl}/research`} class="hero-button primary">Explore Research</a>
                     <a href={`${baseUrl}/#contact`} class="hero-button secondary">Collaborate With Us</a>
                 </div>
+            </div>
+
+            <div class="lg:col-span-5">
+                <figure class="rounded-2xl overflow-hidden shadow-xl border border-primary/20 bg-[#0f2d24] m-0">
+                    <img
+                        src={`${baseUrl}/images/cell-factory-pathways.png`}
+                        alt="Scientific illustration of metabolic pathways inside an engineered microbial cell factory"
+                        width="1280"
+                        height="720"
+                        loading="eager"
+                        decoding="async"
+                        class="w-full h-auto block object-cover"
+                    />
+                    <figcaption class="px-4 py-2.5 text-xs font-medium text-text-secondary bg-surface/95 border-t border-border text-center">
+                        Metabolic pathways and microbial cell factory design
+                    </figcaption>
+                </figure>
             </div>
         </div>
     </div>

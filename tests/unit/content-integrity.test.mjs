@@ -46,6 +46,20 @@ describe('Branding & regression checks', () => {
     assert.deepEqual(hits, [], `Unexpected BioAI references found in: ${hits.join(', ')}`);
   });
 
+  it('contains zero legacy Bioengineering Lab display-name regressions across src/ and public/', () => {
+    const files = [...walkFiles(path.join(ROOT, 'src')), ...walkFiles(path.join(ROOT, 'public'))]
+      .filter(f => /\.(astro|jsx|js|ts|mjs|md|css|svg|txt)$/i.test(f));
+
+    const hits = [];
+    for (const file of files) {
+      const content = fs.readFileSync(file, 'utf8');
+      if (/bioengineering lab/i.test(content)) {
+        hits.push(path.relative(ROOT, file));
+      }
+    }
+    assert.deepEqual(hits, [], `Legacy Bioengineering Lab references found in: ${hits.join(', ')}`);
+  });
+
   it('contains zero raw Unicode emojis in src/', () => {
     const rx = /\p{Extended_Pictographic}/u;
     const hits = [];
@@ -74,7 +88,7 @@ describe('Team content integrity', () => {
   const teamDir = path.join(ROOT, 'src/content/team');
   const teamFiles = fs.readdirSync(teamDir).filter(f => f.endsWith('.md')).sort();
 
-  it('includes all 3 authoritative Bioengineering Lab members', () => {
+  it('includes all 3 authoritative lab members', () => {
     assert.deepEqual(teamFiles, [
       'dr-ahsan-islam.md',
       'dr-supreeta-vijayakumar.md',

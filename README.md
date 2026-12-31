@@ -1,20 +1,20 @@
 <div align="center">
 
-# Bioengineering Lab
+# Integrated Systems for Life Science and Advanced Metabolism Laboratory
 
 ### Department of Chemical Engineering · Loughborough University
 
 **Systems Biology · Bioinformatics · Synthetic Biology · Metabolic Engineering**
 
 <p>
-  <a href="https://bioengineeringlab.github.io/"><img src="https://img.shields.io/badge/Live_Website-bioengineeringlab.github.io-0F766E?style=flat-square&logo=google-chrome&logoColor=white" alt="Bioengineering Lab Live Website"></a>
+  <a href="https://bioengineeringlab.github.io/"><img src="https://img.shields.io/badge/Live_Website-bioengineeringlab.github.io-0F766E?style=flat-square&logo=google-chrome&logoColor=white" alt="Integrated Systems for Life Science and Advanced Metabolism Laboratory Live Website"></a>
   <a href="https://www.lboro.ac.uk/departments/chemical/"><img src="https://img.shields.io/badge/Loughborough_University-Chemical_Engineering-330066?style=flat-square" alt="Loughborough University Department of Chemical Engineering"></a>
   <a href="https://scholar.google.co.uk/citations?user=5YyHS5MAAAAJ&hl=en"><img src="https://img.shields.io/badge/Google_Scholar-Publications-4285F4?style=flat-square&logo=google-scholar&logoColor=white" alt="PI Google Scholar"></a>
   <a href="LICENSE"><img src="https://img.shields.io/badge/License-MIT-1E293B?style=flat-square" alt="MIT License"></a>
 </p>
 
 <a href="https://bioengineeringlab.github.io/">
-  <img src="./public/images/og-image.png" alt="Bioengineering Lab — Loughborough University" width="820" />
+  <img src="./public/images/og-image.png" alt="Integrated Systems for Life Science and Advanced Metabolism Laboratory — Loughborough University" width="820" />
 </a>
 
 <br /><br />
@@ -27,7 +27,7 @@
 
 We integrate **systems biology, bioinformatics, machine learning, and synthetic biology** to design, model, and optimise microbial cell factories for sustainable bioprocessing.
 
-This repository powers the official website of the **Bioengineering Lab** at [Loughborough University](https://www.lboro.ac.uk/departments/chemical/), built with **Astro 5**, **Preact**, **Tailwind CSS v4**, and **Pagefind** static search.
+This repository powers the official website of the **Integrated Systems for Life Science and Advanced Metabolism Laboratory** at [Loughborough University](https://www.lboro.ac.uk/departments/chemical/), built with **Astro 5**, **Preact**, **Tailwind CSS v4**, and **Pagefind** static search.
 
 ## Explore the Website
 

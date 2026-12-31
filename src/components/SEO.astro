@@ -11,13 +11,13 @@ const baseUrl = import.meta.env.BASE_URL.replace(/\/$/, '');
 
 const {
   title,
-  description = "The Bioengineering Lab at Loughborough University integrates systems biology, bioinformatics, machine learning, and synthetic biology to design, model, and optimise microbial cell factories for sustainable bioprocessing.",
+  description = "The Integrated Systems for Life Science and Advanced Metabolism Laboratory at Loughborough University integrates systems biology, bioinformatics, machine learning, and synthetic biology to design, model, and optimise microbial cell factories for sustainable bioprocessing.",
   image = "/images/og-image.png",
   canonicalURL = new URL(Astro.url.pathname, Astro.site).href,
   type = "website",
 } = Astro.props;
 
-const siteTitle = "Bioengineering Lab";
+const siteTitle = "Integrated Systems for Life Science and Advanced Metabolism Laboratory";
 const fullTitle = title ? `${title} | ${siteTitle}` : siteTitle;
 const resolvedImagePath = image.startsWith('http')
   ? image
@@ -27,7 +27,7 @@ const ogImageURL = new URL(resolvedImagePath, Astro.site).href;
 const jsonLd = {
   "@context": "https://schema.org",
   "@type": "ResearchOrganization",
-  name: "Bioengineering Lab",
+  name: "Integrated Systems for Life Science and Advanced Metabolism Laboratory",
   description,
   url: new URL(`${baseUrl}/`, Astro.site).href,
   email: "a.islam@lboro.ac.uk",
