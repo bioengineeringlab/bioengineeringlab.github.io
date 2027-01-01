@@ -39,7 +39,7 @@ let globalIndex = 0;
 <BaseLayout title="News" description="Latest updates, publications, and announcements from the Integrated Systems for Life Science and Advanced Metabolism Laboratory, Loughborough University.">
     <Header />
 
-    <main id="main-content" class="py-16" data-pagefind-body>
+    <main id="main-content" tabindex="-1" class="py-16 focus:outline-none" data-pagefind-body>
         <div class="max-container">
             <!-- Page Header -->
             <div class="section-header mb-14">
@@ -98,7 +98,7 @@ let globalIndex = 0;
                                                             rel="noopener noreferrer"
                                                             class="inline-flex items-center gap-1 text-xs font-semibold text-primary hover:underline"
                                                         >
-                                                            {linkLabel}
+                                                            {linkLabel}<span class="sr-only"> for {item.data.title}</span>
                                                             <ExternalLink size={12} aria-hidden="true" />
                                                         </a>
                                                     </div>

@@ -15,15 +15,24 @@ interface Props {
 
 const { title, description, image, type } = Astro.props;
 const baseUrl = import.meta.env.BASE_URL.replace(/\/$/, '');
+const contactEndpoint = import.meta.env.PUBLIC_CONTACT_ENDPOINT;
+let connectSrc = "connect-src 'self'";
+if (contactEndpoint) {
+    try {
+        connectSrc = `connect-src 'self' ${new URL(contactEndpoint).origin}`;
+    } catch {
+        connectSrc = "connect-src 'self' https:";
+    }
+}
 const cspPolicy = [
     "default-src 'self'",
     "script-src 'self' 'unsafe-inline'",
     "style-src 'self' 'unsafe-inline' https://fonts.googleapis.com",
     "font-src 'self' https://fonts.gstatic.com data:",
     "img-src 'self' data:",
-    "connect-src 'self' https:",
+    connectSrc,
     "object-src 'none'",
-    "base-uri 'self'",
+    "base-uri 'none'",
     "form-action 'self' mailto: https:",
 ].join('; ');
 ---
@@ -138,7 +147,9 @@ const cspPolicy = [
                     <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
                     Search Lab Content
                 </h2>
-                <div id="search-modal-content"></div>
+                <search aria-label="Site search">
+                    <div id="search-modal-content"></div>
+                </search>
                 <p class="mt-4 text-xs text-text-tertiary">Press <kbd class="px-1.5 py-0.5 rounded bg-surface-alt border border-border font-sans">Esc</kbd> to close &middot; <kbd class="px-1.5 py-0.5 rounded bg-surface-alt border border-border font-sans">Ctrl</kbd>+<kbd class="px-1.5 py-0.5 rounded bg-surface-alt border border-border font-sans">K</kbd> anytime</p>
             </div>
         </dialog>

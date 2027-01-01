@@ -14,7 +14,7 @@ const allPublications = await getCollection('publications');
 <BaseLayout title="About" description="Learn about the Integrated Systems for Life Science and Advanced Metabolism Laboratory at Loughborough University — our mission, core research themes, collaborators, and impact.">
     <Header />
 
-    <main id="main-content" data-pagefind-body>
+    <main id="main-content" tabindex="-1" class="focus:outline-none" data-pagefind-body>
         <!-- Hero Section -->
         <section class="hero py-20">
             <div class="max-container text-center relative z-10">
@@ -130,7 +130,7 @@ const allPublications = await getCollection('publications');
                         { Icon: FlaskConical, title: 'Industrial Biomanufacturing', desc: 'Improving productivity, media efficiency, and robustness of commercial fermentation and cell culture processes.' },
                         { Icon: Leaf, title: 'Environmental Bioremediation', desc: 'Decoding anaerobic microbial metabolism (including Dehalococcoides and ANAMMOX) to remediate persistent chlorinated and nitrogen pollutants.' },
                         { Icon: Zap, title: 'Platform Chemicals', desc: 'Prospecting biosynthetic routes for renewable and new-to-nature platform chemicals such as levulinic acid and mono-ethylene glycol.' },
-                        { Icon: Users, title: 'Collaborators & Affiliations', desc: 'External collaborators include MIT and École Polytechnique Fédérale de Lausanne (EPFL). Professional affiliations: American Society for Microbiology (ASM) and Canadian Society for Chemical Engineering (CSChE).' }
+                        { Icon: Users, title: 'Collaborators & Affiliations', desc: <>External collaborators include MIT and <span lang="fr">École Polytechnique Fédérale de Lausanne</span> (EPFL). Professional affiliations: American Society for Microbiology (ASM) and Canadian Society for Chemical Engineering (CSChE).</> }
                     ].map(({ Icon, title, desc }) => (
                         <div class="flex gap-5 p-6 card-surface group hover:-translate-y-1 transition-all">
                             <div class="w-12 h-12 rounded-xl bg-primary/10 text-primary flex items-center justify-center flex-shrink-0 group-hover:bg-primary/20 transition-colors">

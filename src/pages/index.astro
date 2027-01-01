@@ -48,7 +48,7 @@ const latestNews = newsItems
 <BaseLayout title="Home">
     <Header />
 
-    <main id="main-content" data-pagefind-body>
+    <main id="main-content" tabindex="-1" class="focus:outline-none" data-pagefind-body>
         <Hero />
 
         <section id="projects" class="py-16 bg-surface/30">
@@ -101,7 +101,7 @@ const latestNews = newsItems
                             <span class="text-accent-dark dark:text-accent font-bold text-xs uppercase tracking-wider">{member.data.role}</span>
                             <h3 class="text-xl font-bold font-display mt-1 mb-3">{member.data.name}</h3>
                             <p class="text-text-secondary text-sm mb-5 line-clamp-3 flex-1">{member.data.bio}</p>
-                            <a href={`${baseUrl}/team/${member.id}`} class="text-primary hover:underline font-semibold text-sm mt-auto">Read Full Bio →</a>
+                            <a href={`${baseUrl}/team/${member.id}`} class="text-primary hover:underline font-semibold text-sm mt-auto">Read Full Bio<span class="sr-only"> for {member.data.name}</span> <span aria-hidden="true">→</span></a>
                         </article>
                     ))}
                 </div>

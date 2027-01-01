@@ -30,7 +30,7 @@ const initialsFor = (name: string) =>
 <BaseLayout title={data.name} description={`${data.name} — ${data.role} at the Integrated Systems for Life Science and Advanced Metabolism Laboratory, Loughborough University.`}>
     <Header />
 
-    <main id="main-content" class="py-16" data-pagefind-body>
+    <main id="main-content" tabindex="-1" class="py-16 focus:outline-none" data-pagefind-body>
         <div class="max-container">
             <div class="flex flex-col lg:flex-row gap-12 items-start">
 

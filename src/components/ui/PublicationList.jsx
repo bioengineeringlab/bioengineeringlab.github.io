@@ -4,7 +4,6 @@ import { Search } from 'lucide-preact';
 export default function PublicationList({ initialPublications }) {
     const [selectedYear, setSelectedYear] = useState('all');
     const [searchQuery, setSearchQuery] = useState('');
-    const [expandedAbstract, setExpandedAbstract] = useState(null);
     const [copiedId, setCopiedId] = useState(null);
     const [copyErrorId, setCopyErrorId] = useState(null);
 
@@ -57,57 +56,59 @@ export default function PublicationList({ initialPublications }) {
             {/* Sidebar for Filters */}
             <aside class="lg:w-72 flex-shrink-0">
                 <div class="lg:sticky lg:top-28 space-y-6">
-                    {/* Search */}
-                    <div class="card-surface p-5">
-                        <label for="pub-search" class="text-xs font-bold uppercase tracking-wider text-text-tertiary mb-3 block">Search</label>
-                        <div class="relative">
-                            <input
-                                id="pub-search"
-                                type="search"
-                                placeholder="Title, author, venue..."
-                                value={searchQuery}
-                                onInput={(e) => setSearchQuery(e.currentTarget.value)}
-                                class="w-full pl-10 pr-4 py-2.5 rounded-xl border border-border bg-surface-alt text-text text-sm focus:outline-none focus:border-primary focus:ring-2 focus:ring-primary/20 transition-all"
-                            />
-                            <svg class="absolute left-3 top-1/2 -translate-y-1/2 text-text-tertiary pointer-events-none" xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                                <circle cx="11" cy="11" r="8"></circle>
-                                <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
-                            </svg>
+                    <search aria-label="Filter publications" class="space-y-6 block">
+                        {/* Search */}
+                        <div class="card-surface p-5">
+                            <label for="pub-search" class="text-xs font-bold uppercase tracking-wider text-text-tertiary mb-3 block">Search</label>
+                            <div class="relative">
+                                <input
+                                    id="pub-search"
+                                    type="search"
+                                    placeholder="Title, author, venue..."
+                                    value={searchQuery}
+                                    onInput={(e) => setSearchQuery(e.currentTarget.value)}
+                                    class="w-full pl-10 pr-4 py-2.5 rounded-xl border border-border bg-surface-alt text-text text-sm focus:outline-none focus:border-primary focus:ring-2 focus:ring-primary/20 transition-all"
+                                />
+                                <svg class="absolute left-3 top-1/2 -translate-y-1/2 text-text-tertiary pointer-events-none" xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                    <circle cx="11" cy="11" r="8"></circle>
+                                    <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+                                </svg>
+                            </div>
                         </div>
-                    </div>
 
-                    {/* Year Filter */}
-                    <div class="card-surface p-5">
-                        <h2 class="text-xs font-bold uppercase tracking-wider text-text-tertiary mb-4">Filter by Year</h2>
-                        <div class="flex flex-col gap-1.5">
-                            <button
-                                type="button"
-                                class={`text-left px-4 py-2.5 rounded-lg transition-all text-sm font-medium cursor-pointer ${selectedYear === 'all' ? 'bg-primary text-text-inverse font-bold shadow-sm' : 'hover:bg-surface-alt text-text-secondary'}`}
-                                onClick={() => setSelectedYear('all')}
-                                aria-pressed={selectedYear === 'all'}
-                            >
-                                All ({initialPublications.length})
-                            </button>
-                            {years.map(year => {
-                                const count = initialPublications.filter(p => p.data.year === year).length;
-                                const isSelected = selectedYear === year.toString();
-                                return (
-                                    <button
-                                        key={year}
-                                        type="button"
-                                        class={`text-left px-4 py-2.5 rounded-lg transition-all text-sm font-medium cursor-pointer ${isSelected ? 'bg-primary text-text-inverse font-bold shadow-sm' : 'hover:bg-surface-alt text-text-secondary'}`}
-                                        onClick={() => setSelectedYear(year.toString())}
-                                        aria-pressed={isSelected}
-                                    >
-                                        <span class="flex justify-between items-center">
-                                            <span>{year}</span>
-                                            <span class={`text-xs ${isSelected ? 'opacity-90' : 'opacity-75'}`}>{count}</span>
-                                        </span>
-                                    </button>
-                                );
-                            })}
+                        {/* Year Filter */}
+                        <div class="card-surface p-5">
+                            <h2 class="text-xs font-bold uppercase tracking-wider text-text-tertiary mb-4">Filter by Year</h2>
+                            <div class="flex flex-col gap-1.5">
+                                <button
+                                    type="button"
+                                    class={`text-left px-4 py-2.5 rounded-lg transition-all text-sm font-medium cursor-pointer ${selectedYear === 'all' ? 'bg-primary text-text-inverse font-bold shadow-sm' : 'hover:bg-surface-alt text-text-secondary'}`}
+                                    onClick={() => setSelectedYear('all')}
+                                    aria-pressed={selectedYear === 'all'}
+                                >
+                                    All ({initialPublications.length})
+                                </button>
+                                {years.map(year => {
+                                    const count = initialPublications.filter(p => p.data.year === year).length;
+                                    const isSelected = selectedYear === year.toString();
+                                    return (
+                                        <button
+                                            key={year}
+                                            type="button"
+                                            class={`text-left px-4 py-2.5 rounded-lg transition-all text-sm font-medium cursor-pointer ${isSelected ? 'bg-primary text-text-inverse font-bold shadow-sm' : 'hover:bg-surface-alt text-text-secondary'}`}
+                                            onClick={() => setSelectedYear(year.toString())}
+                                            aria-pressed={isSelected}
+                                        >
+                                            <span class="flex justify-between items-center">
+                                                <span>{year}</span>
+                                                <span class={`text-xs ${isSelected ? 'opacity-90' : 'opacity-75'}`}>{count}</span>
+                                            </span>
+                                        </button>
+                                    );
+                                })}
+                            </div>
                         </div>
-                    </div>
+                    </search>
 
                     {/* Results Count */}
                     <div class="text-center text-sm text-text-tertiary" aria-live="polite">
@@ -152,22 +153,14 @@ export default function PublicationList({ initialPublications }) {
                                 </div>
 
                                 {pub.data.abstract && (
-                                    <div class="mb-5">
-                                        <button
-                                            type="button"
-                                            onClick={() => setExpandedAbstract(expandedAbstract === pub.id ? null : pub.id)}
-                                            aria-expanded={expandedAbstract === pub.id}
-                                            class="w-full text-left text-text-secondary text-sm transition-colors cursor-pointer p-4 rounded-xl bg-surface-alt hover:bg-surface-muted border border-border-light"
-                                        >
-                                            <span class="font-bold text-text block mb-1">Abstract</span>
-                                            <span class={expandedAbstract === pub.id ? '' : 'line-clamp-2'}>
-                                                {pub.data.abstract}
-                                            </span>
-                                            <span class="text-primary text-xs font-semibold mt-2 inline-block">
-                                                {expandedAbstract === pub.id ? 'Show less ↑' : 'Show more →'}
-                                            </span>
-                                        </button>
-                                    </div>
+                                    <details class="pub-abstract mb-5 rounded-xl bg-surface-alt border border-border-light">
+                                        <summary class="px-4 py-3 text-sm font-semibold text-text cursor-pointer hover:text-primary transition-colors">
+                                            Abstract<span class="sr-only"> for {pub.data.title}</span>
+                                        </summary>
+                                        <p class="px-4 pb-4 pt-1 text-text-secondary text-sm leading-relaxed">
+                                            {pub.data.abstract}
+                                        </p>
+                                    </details>
                                 )}
 
                                 {pub.data.tags && pub.data.tags.length > 0 && (
@@ -192,7 +185,7 @@ export default function PublicationList({ initialPublications }) {
                                                 <path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path>
                                                 <path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path>
                                             </svg>
-                                            View DOI
+                                            View DOI<span class="sr-only"> for {pub.data.title}</span>
                                         </a>
                                     )}
                                     <button
@@ -204,7 +197,7 @@ export default function PublicationList({ initialPublications }) {
                                             <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
                                             <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
                                         </svg>
-                                        {copiedId === pub.id ? 'Copied BibTeX!' : copyErrorId === pub.id ? 'Copy failed' : 'Copy BibTeX'}
+                                        {copiedId === pub.id ? 'Copied BibTeX!' : copyErrorId === pub.id ? 'Copy failed' : 'Copy BibTeX'}<span class="sr-only"> for {pub.data.title}</span>
                                     </button>
                                 </div>
                             </article>

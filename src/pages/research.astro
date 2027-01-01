@@ -17,7 +17,7 @@ const otherProjects = allProjects.filter(p => p.data.status !== 'Active');
 <BaseLayout title="Research" description="Research projects, computational stack, and FAIR open science standards of the Integrated Systems for Life Science and Advanced Metabolism Laboratory at Loughborough University.">
     <Header />
 
-    <main id="main-content" data-pagefind-body>
+    <main id="main-content" tabindex="-1" class="focus:outline-none" data-pagefind-body>
         <!-- Hero Section -->
         <section class="hero py-20">
             <div class="max-container text-center relative z-10">
@@ -69,14 +69,14 @@ const otherProjects = allProjects.filter(p => p.data.status !== 'Active');
                                                 rel="noopener noreferrer"
                                                 class="inline-flex items-center gap-1.5 text-xs font-semibold text-text-secondary hover:text-primary"
                                             >
-                                                Related Review (DOI)
+                                                Related Review (DOI)<span class="sr-only"> for {project.data.title}</span>
                                                 <ExternalLink size={12} aria-hidden="true" />
                                             </a>
                                         ) : (
                                             <span />
                                         )}
                                         <a href={`${baseUrl}/#contact`} class="text-sm font-semibold flex items-center gap-1.5 text-primary hover:translate-x-1 transition-transform">
-                                            Discuss Collaboration <span aria-hidden="true">→</span>
+                                            Discuss Collaboration<span class="sr-only"> for {project.data.title}</span> <span aria-hidden="true">→</span>
                                         </a>
                                     </div>
                                 </div>
@@ -123,7 +123,7 @@ const otherProjects = allProjects.filter(p => p.data.status !== 'Active');
                                                     rel="noopener noreferrer"
                                                     class="inline-flex items-center gap-1.5 text-xs font-semibold text-primary hover:underline"
                                                 >
-                                                    Read Paper (DOI)
+                                                    Read Paper (DOI)<span class="sr-only"> for {project.data.title}</span>
                                                     <ExternalLink size={12} aria-hidden="true" />
                                                 </a>
                                             </div>

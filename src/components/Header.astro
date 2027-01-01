@@ -33,26 +33,30 @@ const currentPath = Astro.url.pathname.replace(baseUrl, '') || '/';
             </a>
         </div>
 
-        <nav class="hidden lg:flex items-center gap-1" aria-label="Primary navigation">
-            {navLinks.map(link => {
-                const href = `${baseUrl}${link.href}`;
-                const isHash = link.href.includes('#');
-                const isActive = !isHash && (
-                    link.href === '/'
-                        ? currentPath === '/'
-                        : currentPath.startsWith(link.href)
-                );
+        <nav class="hidden lg:flex items-center" aria-label="Primary">
+            <ul class="flex items-center gap-1 list-none m-0 p-0">
+                {navLinks.map(link => {
+                    const href = `${baseUrl}${link.href}`;
+                    const isHash = link.href.includes('#');
+                    const isActive = !isHash && (
+                        link.href === '/'
+                            ? currentPath === '/'
+                            : currentPath.startsWith(link.href)
+                    );
 
-                return (
-                    <a
-                        class={`nav-link ${isActive ? 'active' : ''}`}
-                        href={href}
-                        aria-current={isActive ? 'page' : undefined}
-                    >
-                        {link.label}
-                    </a>
-                );
-            })}
+                    return (
+                        <li>
+                            <a
+                                class={`nav-link ${isActive ? 'active' : ''}`}
+                                href={href}
+                                aria-current={isActive ? 'page' : undefined}
+                            >
+                                {link.label}
+                            </a>
+                        </li>
+                    );
+                })}
+            </ul>
         </nav>
 
         <div class="flex items-center gap-2">
@@ -69,27 +73,31 @@ const currentPath = Astro.url.pathname.replace(baseUrl, '') || '/';
     </div>
 
     <!-- Mobile Menu -->
-    <nav class="mobile-menu lg:hidden" id="mobile-menu" aria-label="Mobile navigation" hidden>
+    <nav class="mobile-menu lg:hidden" id="mobile-menu" aria-label="Mobile" hidden>
         <div class="max-container py-4">
-            {navLinks.map(link => {
-                const href = `${baseUrl}${link.href}`;
-                const isHash = link.href.includes('#');
-                const isActive = !isHash && (
-                    link.href === '/'
-                        ? currentPath === '/'
-                        : currentPath.startsWith(link.href)
-                );
+            <ul class="list-none m-0 p-0">
+                {navLinks.map(link => {
+                    const href = `${baseUrl}${link.href}`;
+                    const isHash = link.href.includes('#');
+                    const isActive = !isHash && (
+                        link.href === '/'
+                            ? currentPath === '/'
+                            : currentPath.startsWith(link.href)
+                    );
 
-                return (
-                    <a
-                        class={`mobile-nav-link ${isActive ? 'active' : ''}`}
-                        href={href}
-                        aria-current={isActive ? 'page' : undefined}
-                    >
-                        {link.label}
-                    </a>
-                );
-            })}
+                    return (
+                        <li>
+                            <a
+                                class={`mobile-nav-link ${isActive ? 'active' : ''}`}
+                                href={href}
+                                aria-current={isActive ? 'page' : undefined}
+                            >
+                                {link.label}
+                            </a>
+                        </li>
+                    );
+                })}
+            </ul>
         </div>
     </nav>
 </header>
@@ -255,7 +263,7 @@ const currentPath = Astro.url.pathname.replace(baseUrl, '') || '/';
         font-size: 1rem;
     }
 
-    .mobile-nav-link:last-of-type {
+    .mobile-menu li:last-child .mobile-nav-link {
         border-bottom: none;
     }
 

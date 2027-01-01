@@ -35,4 +35,4 @@ Dr Ahsan Islam leads the Integrated Systems for Life Science and Advanced Metabo
 
 His group combines constraint-based modelling, bioinformatics, comparative genomics, and synthetic biology to design and optimise microbial cell factories for sustainable chemical production, C1-gas valorisation, and environmental bioremediation.
 
-He maintains active external collaborations with researchers at the Massachusetts Institute of Technology (MIT) and École Polytechnique Fédérale de Lausanne (EPFL), and is a member of the American Society for Microbiology (ASM) and the Canadian Society for Chemical Engineering (CSChE).
+He maintains active external collaborations with researchers at the Massachusetts Institute of Technology (MIT) and <span lang="fr">École Polytechnique Fédérale de Lausanne</span> (EPFL), and is a member of the American Society for Microbiology (ASM) and the Canadian Society for Chemical Engineering (CSChE).
