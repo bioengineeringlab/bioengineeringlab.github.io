@@ -25,15 +25,14 @@ const newsItems = await getCollection('news');
 const sortedNews = newsItems.sort((a, b) => new Date(b.data.date).getTime() - new Date(a.data.date).getTime());
 
 // Group by year
-const newsByYear: Record<string, typeof sortedNews> = {};
-sortedNews.forEach(item => {
-    const year = new Date(item.data.date).getUTCFullYear().toString();
-    if (!newsByYear[year]) newsByYear[year] = [];
-    newsByYear[year].push(item);
-});
+const newsByYear = Object.groupBy(sortedNews, (item) =>
+    new Date(item.data.date).getUTCFullYear().toString()
+);
 
 // Explicitly sort descending because JS iterates integer-like object keys ascending
-const sortedYearEntries = Object.entries(newsByYear).sort(([a], [b]) => Number(b) - Number(a));
+const sortedYearEntries = Object.entries(newsByYear)
+    .filter((entry): entry is [string, typeof sortedNews] => Array.isArray(entry[1]))
+    .sort(([a], [b]) => Number(b) - Number(a));
 let globalIndex = 0;
 ---
 

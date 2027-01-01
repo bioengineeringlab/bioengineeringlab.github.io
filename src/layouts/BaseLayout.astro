@@ -38,44 +38,53 @@ const cspPolicy = [
         <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
         <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@400;600;700&display=swap" rel="stylesheet" />
 
-        <!-- Pagefind search -->
-        <link href={`${baseUrl}/pagefind/pagefind-ui.css`} rel="stylesheet" />
-        <script is:inline src={`${baseUrl}/pagefind/pagefind-ui.js`}></script>
+        <meta name="color-scheme" content="light dark" />
 
         <!-- Dark mode initialization (must be inline & in head to prevent flash) -->
         <script is:inline>
             (function() {
-                const apply = (mode) => {
-                    if (mode === 'dark') {
+                const STORAGE_KEY = 'bioeng-theme';
+                const LEGACY_KEY = 'bio' + 'ai-theme';
+                const meta = () => document.querySelector('meta[name="color-scheme"]');
+
+                const readOverride = () => {
+                    try {
+                        const stored = localStorage.getItem(STORAGE_KEY) || localStorage.getItem(LEGACY_KEY);
+                        if (stored === 'dark' || stored === 'light') return stored;
+                    } catch {}
+                    return null;
+                };
+
+                const apply = (override) => {
+                    const colorSchemeMeta = meta();
+                    if (colorSchemeMeta) {
+                        colorSchemeMeta.content = override || 'light dark';
+                    }
+                    const resolved = override || (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+                    if (resolved === 'dark') {
                         document.documentElement.setAttribute('data-theme', 'dark');
                     } else {
                         document.documentElement.removeAttribute('data-theme');
                     }
                 };
 
-                const getTheme = () => {
-                    try {
-                        const stored = localStorage.getItem('bioeng-theme') || localStorage.getItem('bio' + 'ai-theme');
-                        if (stored === 'dark' || stored === 'light') return stored;
-                    } catch {}
-                    return window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
-                };
-
-                apply(getTheme());
+                apply(readOverride());
 
                 if (!window.__bioengThemeListener) {
                     window.__bioengThemeListener = true;
-                    window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', (e) => {
-                        try {
-                            if (!localStorage.getItem('bioeng-theme') && !localStorage.getItem('bio' + 'ai-theme')) {
-                                apply(e.matches ? 'dark' : 'light');
-                            }
-                        } catch {
-                            apply(e.matches ? 'dark' : 'light');
+                    window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', () => {
+                        const override = readOverride();
+                        if (!override) {
+                            apply(null);
+                        }
+                    });
+                    window.addEventListener('storage', (e) => {
+                        if (e.key === STORAGE_KEY || e.key === LEGACY_KEY || e.key === null) {
+                            apply(readOverride());
                         }
                     });
                     document.addEventListener('astro:after-swap', () => {
-                        apply(getTheme());
+                        apply(readOverride());
                     });
                 }
             })();
@@ -105,25 +114,26 @@ const cspPolicy = [
 
 		<slot />
 
-        <!-- Global Search Modal -->
-        <div
+        <!-- Global Search Dialog (native modal <dialog>) -->
+        <dialog
             id="search-modal"
-            class="hidden fixed inset-0 z-[3000] flex items-start justify-center pt-20 px-4 bg-black/60 backdrop-blur-sm"
-            role="dialog"
-            aria-modal="true"
+            closedby="any"
             aria-labelledby="search-modal-title"
+            class="search-dialog"
             data-pagefind-ignore
             data-base-url={baseUrl}
         >
-            <div class="card-surface max-w-2xl w-full p-6 shadow-2xl animate-fade-in relative max-h-[80vh] overflow-y-auto">
-                <button
-                    id="close-search"
-                    type="button"
-                    class="absolute top-4 right-4 w-8 h-8 flex items-center justify-center rounded-lg text-text-secondary hover:text-primary hover:bg-surface-alt transition-colors text-2xl leading-none cursor-pointer"
-                    aria-label="Close search"
-                >
-                    &times;
-                </button>
+            <div class="card-surface w-full p-6 shadow-2xl relative max-h-[80vh] overflow-y-auto">
+                <form method="dialog">
+                    <button
+                        id="close-search"
+                        type="submit"
+                        class="absolute top-4 right-4 w-8 h-8 flex items-center justify-center rounded-lg text-text-secondary hover:text-primary hover:bg-surface-alt transition-colors text-2xl leading-none cursor-pointer"
+                        aria-label="Close search"
+                    >
+                        &times;
+                    </button>
+                </form>
                 <h2 id="search-modal-title" class="text-xl font-bold font-display mb-5 flex items-center gap-2">
                     <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
                     Search Lab Content
@@ -131,113 +141,141 @@ const cspPolicy = [
                 <div id="search-modal-content"></div>
                 <p class="mt-4 text-xs text-text-tertiary">Press <kbd class="px-1.5 py-0.5 rounded bg-surface-alt border border-border font-sans">Esc</kbd> to close &middot; <kbd class="px-1.5 py-0.5 rounded bg-surface-alt border border-border font-sans">Ctrl</kbd>+<kbd class="px-1.5 py-0.5 rounded bg-surface-alt border border-border font-sans">K</kbd> anytime</p>
             </div>
-        </div>
+        </dialog>
 
         <script>
             declare const PagefindUI: any;
             declare global {
                 interface Window {
                     __bioengSearchKeydown?: boolean;
-                    __bioengLastFocus?: HTMLElement | null;
+                    __bioengPagefindPromise?: Promise<void> | null;
                 }
             }
 
-            const getFocusable = (container: HTMLElement) =>
-                Array.from(
-                    container.querySelectorAll<HTMLElement>(
-                        'a[href], button:not([disabled]), input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])'
-                    )
-                ).filter((el) => el.offsetParent !== null);
+            const ensurePagefindLoaded = (baseUrl: string): Promise<void> => {
+                if (typeof PagefindUI !== 'undefined') {
+                    return Promise.resolve();
+                }
+                if (window.__bioengPagefindPromise) {
+                    return window.__bioengPagefindPromise;
+                }
 
-            const openSearchModal = () => {
-                const modal = document.getElementById('search-modal');
-                if (!modal) return;
-                window.__bioengLastFocus = document.activeElement instanceof HTMLElement ? document.activeElement : null;
-                modal.classList.remove('hidden');
-                setTimeout(() => {
-                    modal.querySelector<HTMLInputElement>('input')?.focus();
-                }, 50);
+                const cssHref = `${baseUrl}/pagefind/pagefind-ui.css`;
+                if (!document.querySelector(`link[href="${cssHref}"]`)) {
+                    const link = document.createElement('link');
+                    link.rel = 'stylesheet';
+                    link.href = cssHref;
+                    document.head.append(link);
+                }
+
+                window.__bioengPagefindPromise = new Promise<void>((resolve, reject) => {
+                    const scriptSrc = `${baseUrl}/pagefind/pagefind-ui.js`;
+                    const existing = document.querySelector<HTMLScriptElement>(`script[src="${scriptSrc}"]`);
+                    if (existing) {
+                        existing.addEventListener('load', () => resolve(), { once: true });
+                        existing.addEventListener('error', () => reject(new Error('Failed to load Pagefind')), { once: true });
+                        return;
+                    }
+                    const script = document.createElement('script');
+                    script.src = scriptSrc;
+                    script.async = true;
+                    script.addEventListener('load', () => resolve(), { once: true });
+                    script.addEventListener('error', () => {
+                        window.__bioengPagefindPromise = null;
+                        reject(new Error('Failed to load Pagefind'));
+                    }, { once: true });
+                    document.head.append(script);
+                });
+
+                return window.__bioengPagefindPromise;
             };
 
-            const closeSearchModal = () => {
-                const modal = document.getElementById('search-modal');
-                if (!modal || modal.classList.contains('hidden')) return;
-                modal.classList.add('hidden');
-                const target = window.__bioengLastFocus;
-                window.__bioengLastFocus = null;
-                if (target && document.contains(target)) {
-                    target.focus();
-                } else {
-                    document.getElementById('search-trigger')?.focus();
+            const initPagefindUI = async (dialog: HTMLDialogElement) => {
+                const content = dialog.querySelector<HTMLElement>('#search-modal-content');
+                if (!content) return;
+                const baseUrl = dialog.dataset.baseUrl || '';
+
+                if (content.dataset.pagefindReady === 'true') {
+                    return;
+                }
+
+                try {
+                    await ensurePagefindLoaded(baseUrl);
+                    if (typeof PagefindUI !== 'undefined') {
+                        content.replaceChildren();
+                        new PagefindUI({
+                            element: '#search-modal-content',
+                            showSubResults: true,
+                            pageSize: 5,
+                            resetStyles: false,
+                            baseUrl: `${baseUrl}/`,
+                        });
+                        content.dataset.pagefindReady = 'true';
+                    }
+                } catch {
+                    content.replaceChildren();
+                    const msg = document.createElement('p');
+                    msg.className = 'text-sm text-text-secondary';
+                    msg.textContent = 'Search index is unavailable right now. Please try again after building the site.';
+                    content.append(msg);
                 }
             };
 
-            // Bind document-level keyboard shortcuts & focus trap once to prevent listener leaks across view transitions
+            const openSearchModal = async () => {
+                const dialog = document.getElementById('search-modal');
+                if (!(dialog instanceof HTMLDialogElement)) return;
+                if (!dialog.open) {
+                    dialog.showModal();
+                }
+                await initPagefindUI(dialog);
+                dialog.querySelector<HTMLInputElement>('input')?.focus();
+            };
+
+            const bindClosedByFallback = (dialog: HTMLDialogElement) => {
+                if ('closedBy' in HTMLDialogElement.prototype) return;
+                if (dialog.dataset.closedByBound === 'true') return;
+                dialog.dataset.closedByBound = 'true';
+
+                const outside = (e: PointerEvent) => {
+                    const r = dialog.getBoundingClientRect();
+                    return e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom;
+                };
+
+                let pressedOutside = false;
+                dialog.addEventListener('pointerdown', (e) => {
+                    pressedOutside = outside(e);
+                });
+                dialog.addEventListener('pointerup', (e) => {
+                    if (pressedOutside && outside(e)) {
+                        dialog.close();
+                    }
+                });
+            };
+
+            // Bind document-level shortcut once across view transitions
             if (!window.__bioengSearchKeydown) {
                 window.__bioengSearchKeydown = true;
                 document.addEventListener('keydown', (e) => {
                     if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') {
                         e.preventDefault();
-                        openSearchModal();
-                        return;
-                    }
-                    const modal = document.getElementById('search-modal');
-                    if (!modal || modal.classList.contains('hidden')) return;
-
-                    if (e.key === 'Escape') {
-                        e.preventDefault();
-                        closeSearchModal();
-                        return;
-                    }
-
-                    if (e.key === 'Tab') {
-                        const focusable = getFocusable(modal);
-                        if (focusable.length === 0) return;
-                        const first = focusable[0];
-                        const last = focusable[focusable.length - 1];
-                        if (e.shiftKey) {
-                            if (document.activeElement === first || !modal.contains(document.activeElement)) {
-                                e.preventDefault();
-                                last.focus();
-                            }
-                        } else {
-                            if (document.activeElement === last || !modal.contains(document.activeElement)) {
-                                e.preventDefault();
-                                first.focus();
-                            }
-                        }
+                        void openSearchModal();
                     }
                 });
             }
 
             document.addEventListener('astro:page-load', () => {
-                const modal = document.getElementById('search-modal');
-                const content = document.getElementById('search-modal-content');
-                const closeBtn = document.getElementById('close-search');
-                const baseUrl = modal?.dataset.baseUrl || '';
-
-                // Reset and initialize Pagefind UI cleanly
-                if (content && typeof PagefindUI !== 'undefined') {
-                    content.innerHTML = '';
-                    new PagefindUI({
-                        element: '#search-modal-content',
-                        showSubResults: true,
-                        pageSize: 5,
-                        resetStyles: false,
-                        baseUrl: `${baseUrl}/`,
-                    });
+                const dialog = document.getElementById('search-modal');
+                if (dialog instanceof HTMLDialogElement) {
+                    bindClosedByFallback(dialog);
                 }
 
                 // Wire any button/trigger marked to open search (header trigger, 404 button, etc.)
-                document.querySelectorAll('[id="search-trigger"], [data-open-search]').forEach((btn) => {
-                    btn.addEventListener('click', openSearchModal);
-                });
-
-                closeBtn?.addEventListener('click', closeSearchModal);
-                modal?.addEventListener('click', (e) => {
-                    if (e.target === modal) {
-                        closeSearchModal();
-                    }
+                document.querySelectorAll<HTMLElement>('[id="search-trigger"], [data-open-search]').forEach((btn) => {
+                    if (btn.dataset.searchBound === 'true') return;
+                    btn.dataset.searchBound = 'true';
+                    btn.addEventListener('click', () => {
+                        void openSearchModal();
+                    });
                 });
 
                 document.documentElement.classList.remove('no-transitions');

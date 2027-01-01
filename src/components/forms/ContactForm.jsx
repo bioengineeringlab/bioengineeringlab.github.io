@@ -1,4 +1,4 @@
-import { useState } from 'preact/hooks';
+import { useState, useEffect, useRef } from 'preact/hooks';
 import { MapPin, Mail, Building2 } from 'lucide-preact';
 
 const CONTACT_EMAIL = 'a.islam@lboro.ac.uk';
@@ -18,12 +18,64 @@ function buildMailtoUrl({ name, email, subject, message }) {
 }
 
 export default function ContactForm() {
+    const formRef = useRef(null);
     const [status, setStatus] = useState('');
     const [errorMessage, setErrorMessage] = useState('');
     const [mailtoUrl, setMailtoUrl] = useState('');
     const [draftText, setDraftText] = useState('');
     const [copyState, setCopyState] = useState('idle');
     const [isLoading, setIsLoading] = useState(false);
+
+    useEffect(() => {
+        const form = formRef.current;
+        if (!form) return;
+
+        const linkError = (el, shown) => {
+            const errorId = el.dataset.error;
+            if (!errorId) return;
+            const ids = (el.getAttribute('aria-describedby') || '')
+                .split(/\s+/)
+                .filter((id) => id && id !== errorId);
+            if (shown) ids.push(errorId);
+            if (ids.length) el.setAttribute('aria-describedby', ids.join(' '));
+            else el.removeAttribute('aria-describedby');
+        };
+
+        const syncAria = (el) => {
+            if (!el || !el.matches?.('input, select, textarea') || el.name === '_gotcha') return;
+            const invalid = el.matches(':user-invalid');
+            el.setAttribute('aria-invalid', invalid ? 'true' : 'false');
+            linkError(el, invalid);
+        };
+
+        form.querySelectorAll('input, select, textarea').forEach(syncAria);
+
+        const onBlur = (e) => syncAria(e.target);
+        const onInput = (e) => {
+            if (e.target.hasAttribute?.('aria-invalid')) syncAria(e.target);
+        };
+        const onChange = (e) => syncAria(e.target);
+        const onInvalid = (e) => syncAria(e.target);
+        const onReset = () => {
+            setTimeout(() => {
+                form.querySelectorAll('input, select, textarea').forEach(syncAria);
+            });
+        };
+
+        form.addEventListener('blur', onBlur, true);
+        form.addEventListener('input', onInput);
+        form.addEventListener('change', onChange, true);
+        form.addEventListener('invalid', onInvalid, true);
+        form.addEventListener('reset', onReset);
+
+        return () => {
+            form.removeEventListener('blur', onBlur, true);
+            form.removeEventListener('input', onInput);
+            form.removeEventListener('change', onChange, true);
+            form.removeEventListener('invalid', onInvalid, true);
+            form.removeEventListener('reset', onReset);
+        };
+    }, []);
 
     const handleSubmit = async (e) => {
         e.preventDefault();
@@ -142,33 +194,37 @@ export default function ContactForm() {
                     </div>
 
                     <div class="lg:col-span-2">
-                        <form onSubmit={handleSubmit} class="contact-form card-surface p-8">
+                        <form ref={formRef} onSubmit={handleSubmit} class="contact-form card-surface p-8">
                             {/* Honeypot field for bot filtering */}
                             <input type="text" name="_gotcha" tabIndex={-1} autoComplete="off" class="hidden" aria-hidden="true" />
 
                             <div class="grid grid-cols-1 md:grid-cols-2 gap-5 mb-5">
                                 <div class="form-group">
                                     <label for="contact-name" class="form-label">Name</label>
-                                    <input type="text" id="contact-name" name="name" placeholder="Your Name" required class="form-input" />
+                                    <input type="text" id="contact-name" name="name" placeholder="Your Name" autoComplete="name" data-error="contact-name-error" required class="form-input" />
+                                    <p id="contact-name-error" class="form-field-error">Error: Please enter your name.</p>
                                 </div>
                                 <div class="form-group">
                                     <label for="contact-email" class="form-label">Email</label>
-                                    <input type="email" id="contact-email" name="email" placeholder="Your Email" required class="form-input" />
+                                    <input type="email" id="contact-email" name="email" placeholder="you@example.com" autoComplete="email" inputMode="email" data-error="contact-email-error" required class="form-input" />
+                                    <p id="contact-email-error" class="form-field-error">Error: Enter a valid email address (e.g. you@example.com).</p>
                                 </div>
                             </div>
                             <div class="form-group mb-5">
                                 <label for="contact-subject" class="form-label">Subject</label>
-                                <select id="contact-subject" name="subject" required class="form-input form-select">
+                                <select id="contact-subject" name="subject" data-error="contact-subject-error" required class="form-input form-select">
                                     <option value="">Select a subject</option>
                                     <option value="collaboration">Research Collaboration</option>
                                     <option value="phd">PhD Opportunity</option>
                                     <option value="postdoc">Postdoctoral Positions</option>
                                     <option value="other">General Inquiry</option>
                                 </select>
+                                <p id="contact-subject-error" class="form-field-error">Error: Please select a subject.</p>
                             </div>
                             <div class="form-group mb-6">
                                 <label for="contact-message" class="form-label">Message</label>
-                                <textarea id="contact-message" name="message" rows="5" placeholder="How can we help you?" required class="form-input form-textarea"></textarea>
+                                <textarea id="contact-message" name="message" rows="5" placeholder="How can we help you?" data-error="contact-message-error" required class="form-input form-textarea"></textarea>
+                                <p id="contact-message-error" class="form-field-error">Error: Please enter your message.</p>
                             </div>
 
                             {status === 'success' && (

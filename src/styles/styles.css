@@ -2,6 +2,20 @@
 @custom-variant dark (&:where([data-theme="dark"], [data-theme="dark"] *));
 
 :root {
+    color-scheme: light dark;
+    --scrollbar-thumb: var(--color-primary);
+    --scrollbar-track: var(--color-background);
+    scrollbar-color: var(--scrollbar-thumb) var(--scrollbar-track);
+    scrollbar-width: thin;
+
+    &:has(> head > meta[name="color-scheme"][content="dark"]) {
+        color-scheme: dark;
+    }
+
+    &:has(> head > meta[name="color-scheme"][content="light"]) {
+        color-scheme: light;
+    }
+
     /* Raw theme tokens (overridden in dark-mode.css; avoids circular refs in @theme inline) */
     --theme-text: hsl(224 7% 4%);
     --theme-text-secondary: hsl(224 7% 30%);
@@ -172,17 +186,24 @@
         outline: 2px solid var(--color-accent);
         outline-offset: 2px;
     }
+}
+
+/* Legacy scrollbar fallback for browsers lacking standard scrollbar-color */
+@supports not (scrollbar-color: auto) {
+    :root {
+        scrollbar-width: auto;
+    }
 
     ::-webkit-scrollbar {
         width: 10px;
     }
 
     ::-webkit-scrollbar-track {
-        background: var(--color-background);
+        background: var(--scrollbar-track);
     }
 
     ::-webkit-scrollbar-thumb {
-        background: var(--color-primary);
+        background: var(--scrollbar-thumb);
         border-radius: var(--radius-full);
     }
 
@@ -192,6 +213,49 @@
 }
 
 @layer components {
+    .search-dialog {
+        margin: 5rem auto auto;
+        padding: 0 1rem;
+        border: none;
+        background: transparent;
+        max-width: 42rem;
+        width: calc(100% - 2rem);
+        overflow: visible;
+        color: var(--color-text);
+    }
+
+    dialog:modal {
+        overscroll-behavior: contain;
+    }
+
+    dialog::backdrop {
+        background: rgb(0 0 0 / 0.6);
+        backdrop-filter: blur(4px);
+        overflow: hidden;
+        overscroll-behavior: contain;
+    }
+
+    .form-field-error {
+        display: none;
+        color: var(--color-error);
+        font-size: 0.8125rem;
+        font-weight: 500;
+        margin-top: 0.35rem;
+    }
+
+    .form-input:user-invalid {
+        border-color: var(--color-error);
+        background: color-mix(in srgb, var(--color-error) 6%, var(--color-surface));
+    }
+
+    .form-input:user-invalid + .form-field-error {
+        display: block;
+    }
+
+    .form-input:user-valid {
+        border-color: var(--color-success);
+    }
+
     .font-display {
         font-family: var(--font-display);
         letter-spacing: -0.01em;

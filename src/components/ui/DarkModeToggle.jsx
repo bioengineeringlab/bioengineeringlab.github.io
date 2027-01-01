@@ -1,52 +1,87 @@
 import { useState, useEffect } from 'preact/hooks';
 import { Sun, Moon } from 'lucide-preact';
 
+const STORAGE_KEY = 'bioeng-theme';
+const LEGACY_KEY = 'bio' + 'ai-theme';
+
+function readStoredOverride() {
+    try {
+        const stored = localStorage.getItem(STORAGE_KEY) || localStorage.getItem(LEGACY_KEY);
+        if (stored === 'dark' || stored === 'light') return stored;
+    } catch {}
+    return null;
+}
+
+function getSystemScheme() {
+    return window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+}
+
+function syncDocumentScheme(override) {
+    const meta = document.querySelector('meta[name="color-scheme"]');
+    if (meta) {
+        meta.content = override || 'light dark';
+    }
+    const resolved = override || getSystemScheme();
+    if (resolved === 'dark') {
+        document.documentElement.setAttribute('data-theme', 'dark');
+    } else {
+        document.documentElement.removeAttribute('data-theme');
+    }
+    return resolved;
+}
+
 export default function DarkModeToggle() {
     const [theme, setTheme] = useState('light');
     const [mounted, setMounted] = useState(false);
 
     useEffect(() => {
         setMounted(true);
-        const stored = localStorage.getItem('bioeng-theme') || localStorage.getItem('bio' + 'ai-theme');
-        if (stored && (stored === 'dark' || stored === 'light')) {
-            setTheme(stored);
-        } else if (window.matchMedia('(prefers-color-scheme: dark)').matches) {
-            setTheme('dark');
-        } else {
-            setTheme('light');
-        }
+        const initialResolved = syncDocumentScheme(readStoredOverride());
+        setTheme(initialResolved);
 
-        // Listen for system theme changes (only when user hasn't explicitly set a preference)
         const mediaQuery = window.matchMedia('(prefers-color-scheme: dark)');
-        const handleChange = (e) => {
-            if (!localStorage.getItem('bioeng-theme') && !localStorage.getItem('bio' + 'ai-theme')) {
-                const newTheme = e.matches ? 'dark' : 'light';
-                setTheme(newTheme);
-                if (newTheme === 'dark') {
-                    document.documentElement.setAttribute('data-theme', 'dark');
-                } else {
-                    document.documentElement.removeAttribute('data-theme');
-                }
+        const handleSystemChange = () => {
+            // Do not clear a stored override when the OS switches to match it
+            if (!readStoredOverride()) {
+                setTheme(syncDocumentScheme(null));
             }
         };
-        mediaQuery.addEventListener('change', handleChange);
-        return () => mediaQuery.removeEventListener('change', handleChange);
+
+        const handleStorage = (e) => {
+            if (e.key === STORAGE_KEY || e.key === LEGACY_KEY || e.key === null) {
+                setTheme(syncDocumentScheme(readStoredOverride()));
+            }
+        };
+
+        mediaQuery.addEventListener('change', handleSystemChange);
+        window.addEventListener('storage', handleStorage);
+        return () => {
+            mediaQuery.removeEventListener('change', handleSystemChange);
+            window.removeEventListener('storage', handleStorage);
+        };
     }, []);
 
-    const applyTheme = (newTheme) => {
-        setTheme(newTheme);
-        if (newTheme === 'dark') {
-            document.documentElement.setAttribute('data-theme', 'dark');
-        } else {
-            document.documentElement.removeAttribute('data-theme');
-        }
-    };
-
     const toggleTheme = () => {
-        const newTheme = theme === 'light' ? 'dark' : 'light';
-        localStorage.setItem('bioeng-theme', newTheme);
-        localStorage.removeItem('bio' + 'ai-theme');
-        applyTheme(newTheme);
+        const target = theme === 'light' ? 'dark' : 'light';
+        const system = getSystemScheme();
+        let nextOverride = null;
+
+        try {
+            if (target === system) {
+                // Undo the override so the site follows the OS preference again
+                localStorage.removeItem(STORAGE_KEY);
+                localStorage.removeItem(LEGACY_KEY);
+                nextOverride = null;
+            } else {
+                localStorage.setItem(STORAGE_KEY, target);
+                localStorage.removeItem(LEGACY_KEY);
+                nextOverride = target;
+            }
+        } catch {
+            nextOverride = target === system ? null : target;
+        }
+
+        setTheme(syncDocumentScheme(nextOverride));
     };
 
     // Prevent hydration mismatch by rendering a placeholder until mounted
@@ -56,6 +91,7 @@ export default function DarkModeToggle() {
 
     return (
         <button
+            type="button"
             onClick={toggleTheme}
             class="theme-toggle-btn relative w-9 h-9 flex items-center justify-center rounded-full hover:bg-surface-alt transition-colors focus:outline-none focus:ring-2 focus:ring-primary"
             aria-label={`Switch to ${theme === 'light' ? 'dark' : 'light'} mode`}
