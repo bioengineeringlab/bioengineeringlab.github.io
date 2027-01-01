@@ -1,6 +1,6 @@
 ---
 import { getCollection, render } from 'astro:content';
-import { Mail, Briefcase, Globe, Github, BookOpen, Award, GraduationCap } from 'lucide-preact';
+import { Mail, Briefcase, Globe, Github, BookOpen, Award, GraduationCap, Code2 } from 'lucide-preact';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import Header from '../../components/Header.astro';
 import Footer from '../../components/Footer.astro';
@@ -139,12 +139,36 @@ const initialsFor = (name: string) =>
                     <!-- Achievements -->
                     {data.achievements && data.achievements.length > 0 && (
                         <section class="card-surface p-8 md:p-10">
-                            <h2 class="text-xs font-bold uppercase tracking-widest text-primary mb-6">Selected Honours &amp; Highlights</h2>
+                            <h2 class="text-xs font-bold uppercase tracking-widest text-primary mb-6">Awards, Funding &amp; Highlights</h2>
                             <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
                                 {data.achievements.map(a => (
                                     <div class="p-5 bg-surface-alt rounded-2xl border border-border hover:border-accent/40 transition-colors flex items-start gap-3">
                                         <Award size={20} class="flex-shrink-0 text-accent-dark dark:text-accent mt-0.5" aria-hidden="true" />
                                         <p class="text-sm font-semibold text-text leading-snug">{a}</p>
+                                    </div>
+                                ))}
+                            </div>
+                        </section>
+                    )}
+
+                    <!-- Technical Skills -->
+                    {data.technicalSkills && data.technicalSkills.length > 0 && (
+                        <section class="card-surface p-8 md:p-10">
+                            <h2 class="text-xs font-bold uppercase tracking-widest text-primary mb-6">Technical Skills</h2>
+                            <div class="space-y-6">
+                                {data.technicalSkills.map(group => (
+                                    <div>
+                                        <h3 class="text-sm font-bold font-display text-text mb-3 flex items-center gap-2">
+                                            <Code2 size={16} class="text-primary flex-shrink-0" aria-hidden="true" />
+                                            {group.category}
+                                        </h3>
+                                        <div class="flex flex-wrap gap-2">
+                                            {group.items.map(skill => (
+                                                <span class="text-xs font-medium px-3 py-1.5 rounded-full bg-surface-alt text-text-secondary border border-border">
+                                                    {skill}
+                                                </span>
+                                            ))}
+                                        </div>
                                     </div>
                                 ))}
                             </div>

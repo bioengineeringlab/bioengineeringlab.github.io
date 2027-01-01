@@ -44,6 +44,10 @@ const team = defineCollection({
     orcid: z.string().url().optional(),
     qualifications: z.array(z.string()).optional(),
     achievements: z.array(z.string()).optional(),
+    technicalSkills: z.array(z.object({
+      category: z.string(),
+      items: z.array(z.string()),
+    })).optional(),
     researchFocus: z.array(z.string()).optional(),
     order: z.number().optional(),
   }),
