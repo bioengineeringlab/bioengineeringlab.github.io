@@ -1,6 +1,6 @@
 <div align="center">
 
-# Integrated Systems for Life Science and Advanced Metabolism Laboratory
+# ISLAM Lab: Integrated Systems for Life Science and Advanced Metabolism Laboratory
 
 ### Department of Chemical Engineering · Loughborough University
 
