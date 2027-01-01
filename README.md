@@ -7,19 +7,19 @@
 **Systems Biology · Bioinformatics · Synthetic Biology · Metabolic Engineering**
 
 <p>
-  <a href="https://bioengineeringlab.github.io/"><img src="https://img.shields.io/badge/Live_Website-bioengineeringlab.github.io-0F766E?style=flat-square&logo=google-chrome&logoColor=white" alt="Integrated Systems for Life Science and Advanced Metabolism Laboratory Live Website"></a>
+  <a href="https://bioengineeringlab.github.io/islamlab.lboro/"><img src="https://img.shields.io/badge/Live_Website-islamlab.lboro-0F766E?style=flat-square&logo=google-chrome&logoColor=white" alt="Integrated Systems for Life Science and Advanced Metabolism Laboratory Live Website"></a>
   <a href="https://www.lboro.ac.uk/departments/chemical/"><img src="https://img.shields.io/badge/Loughborough_University-Chemical_Engineering-330066?style=flat-square" alt="Loughborough University Department of Chemical Engineering"></a>
   <a href="https://scholar.google.co.uk/citations?user=5YyHS5MAAAAJ&hl=en"><img src="https://img.shields.io/badge/Google_Scholar-Publications-4285F4?style=flat-square&logo=google-scholar&logoColor=white" alt="PI Google Scholar"></a>
   <a href="LICENSE"><img src="https://img.shields.io/badge/License-MIT-1E293B?style=flat-square" alt="MIT License"></a>
 </p>
 
-<a href="https://bioengineeringlab.github.io/">
+<a href="https://bioengineeringlab.github.io/islamlab.lboro/">
   <img src="./public/images/og-image.png" alt="Integrated Systems for Life Science and Advanced Metabolism Laboratory — Loughborough University" width="820" />
 </a>
 
 <br /><br />
 
-**[Explore the Live Website →](https://bioengineeringlab.github.io/)** · [Research](https://bioengineeringlab.github.io/research/) · [Publications (18)](https://bioengineeringlab.github.io/publications/) · [Team](https://bioengineeringlab.github.io/team/) · [News](https://bioengineeringlab.github.io/news/) · [Collaborate](https://bioengineeringlab.github.io/#contact)
+**[Explore the Live Website →](https://bioengineeringlab.github.io/islamlab.lboro/)** · [Research](https://bioengineeringlab.github.io/islamlab.lboro/research/) · [Publications (18)](https://bioengineeringlab.github.io/islamlab.lboro/publications/) · [Team](https://bioengineeringlab.github.io/islamlab.lboro/team/) · [News](https://bioengineeringlab.github.io/islamlab.lboro/news/) · [Collaborate](https://bioengineeringlab.github.io/islamlab.lboro/#contact)
 
 </div>
 
@@ -33,13 +33,13 @@ This repository powers the official website of the **Integrated Systems for Life
 
 | Page | What You'll Find |
 | :--- | :--- |
-| **[Home](https://bioengineeringlab.github.io/)** | Lab overview, research highlights, recent news, and direct collaboration contact |
-| **[About](https://bioengineeringlab.github.io/about/)** | Our mission, three core research themes, academic collaborators (MIT, EPFL), and professional affiliations (ASM, CSChE) |
-| **[Research & Open Science](https://bioengineeringlab.github.io/research/)** | Active projects, computational stack, and FAIR reproducible software standards |
-| **[Publications](https://bioengineeringlab.github.io/publications/)** | 18 peer-reviewed journal articles (2010–2026) with live search, year filtering, expandable abstracts, DOI links, and one-click BibTeX copy |
-| **[Team](https://bioengineeringlab.github.io/team/)** | Researcher profiles, academic backgrounds, publications, and links to GitHub, Google Scholar, LinkedIn, and Loughborough University |
-| **[News](https://bioengineeringlab.github.io/news/)** | Conference presentations, lab milestones, and publication announcements |
-| **[Contact](https://bioengineeringlab.github.io/#contact)** | Pre-filled email inquiry workflow (with copy fallback) for collaborations, PhD/postdoc enquiries, and student opportunities |
+| **[Home](https://bioengineeringlab.github.io/islamlab.lboro/)** | Lab overview, research highlights, recent news, and direct collaboration contact |
+| **[About](https://bioengineeringlab.github.io/islamlab.lboro/about/)** | Our mission, three core research themes, academic collaborators (MIT, EPFL), and professional affiliations (ASM, CSChE) |
+| **[Research & Open Science](https://bioengineeringlab.github.io/islamlab.lboro/research/)** | Active projects, computational stack, and FAIR reproducible software standards |
+| **[Publications](https://bioengineeringlab.github.io/islamlab.lboro/publications/)** | 18 peer-reviewed journal articles (2010–2026) with live search, year filtering, expandable abstracts, DOI links, and one-click BibTeX copy |
+| **[Team](https://bioengineeringlab.github.io/islamlab.lboro/team/)** | Researcher profiles, academic backgrounds, publications, and links to GitHub, Google Scholar, LinkedIn, and Loughborough University |
+| **[News](https://bioengineeringlab.github.io/islamlab.lboro/news/)** | Conference presentations, lab milestones, and publication announcements |
+| **[Contact](https://bioengineeringlab.github.io/islamlab.lboro/#contact)** | Pre-filled email inquiry workflow (with copy fallback) for collaborations, PhD/postdoc enquiries, and student opportunities |
 
 ---
 
@@ -53,7 +53,7 @@ We work at the interface of mechanistic modelling, data science, and experimenta
 
 **Core Computational Stack:** Python · R · MATLAB · GNU Bash · Git · COBRApy / COBRA Toolbox · SBML · Scientific Python (NumPy, SciPy, pandas, scikit-learn, Matplotlib)
 
-**Highlights:** Selected publications span *Nature Metabolism*, *FEMS Microbiology Reviews*, and *ACS Synthetic Biology*. Browse the full searchable archive at [bioengineeringlab.github.io/publications](https://bioengineeringlab.github.io/publications/).
+**Highlights:** Selected publications span *Nature Metabolism*, *FEMS Microbiology Reviews*, and *ACS Synthetic Biology*. Browse the full searchable archive at [bioengineeringlab.github.io/islamlab.lboro/publications](https://bioengineeringlab.github.io/islamlab.lboro/publications/).
 
 ---
 
@@ -61,9 +61,9 @@ We work at the interface of mechanistic modelling, data science, and experimenta
 
 | Role | Name | Focus Areas | Profiles |
 | :--- | :--- | :--- | :--- |
-| **Principal Investigator** | **[Dr Ahsan Islam](https://bioengineeringlab.github.io/team/dr-ahsan-islam/)** | Systems biology, metabolic engineering, synthetic biology & sustainable bioprocessing | [Loughborough](https://www.lboro.ac.uk/departments/chemical/staff/ahsan-islam/) · [Google Scholar](https://scholar.google.co.uk/citations?user=5YyHS5MAAAAJ&hl=en) · [GitHub](https://github.com/bioengineeringlab) |
-| **Postdoctoral Researcher** | **[Dr Supreeta Vijayakumar](https://bioengineeringlab.github.io/team/dr-supreeta-vijayakumar/)** | Computational bioengineering, genome-scale metabolic modelling & multi-omics | [GitHub](https://github.com/svijayakumar32) · [Google Scholar](https://scholar.google.com/citations?hl=en&user=KZn12tYAAAAJ) · [LinkedIn](https://www.linkedin.com/in/supreeta-vijayakumar/) |
-| **PhD Researcher** | **[Tamoghna Das](https://bioengineeringlab.github.io/team/tamoghna-das/)** | Computational bioengineering, AI/ML, digital twins & cell factory modelling | [GitHub](https://github.com/Tamoghna12) · [Google Scholar](https://scholar.google.com/citations?user=fnuuBMwAAAAJ&hl=en) · [LinkedIn](https://www.linkedin.com/in/tamoghnadas12/) |
+| **Principal Investigator** | **[Dr Ahsan Islam](https://bioengineeringlab.github.io/islamlab.lboro/team/dr-ahsan-islam/)** | Systems biology, metabolic engineering, synthetic biology & sustainable bioprocessing | [Loughborough](https://www.lboro.ac.uk/departments/chemical/staff/ahsan-islam/) · [Google Scholar](https://scholar.google.co.uk/citations?user=5YyHS5MAAAAJ&hl=en) · [GitHub](https://github.com/bioengineeringlab) |
+| **Postdoctoral Researcher** | **[Dr Supreeta Vijayakumar](https://bioengineeringlab.github.io/islamlab.lboro/team/dr-supreeta-vijayakumar/)** | Computational bioengineering, genome-scale metabolic modelling & multi-omics | [GitHub](https://github.com/svijayakumar32) · [Google Scholar](https://scholar.google.com/citations?hl=en&user=KZn12tYAAAAJ) · [LinkedIn](https://www.linkedin.com/in/supreeta-vijayakumar/) |
+| **PhD Researcher** | **[Tamoghna Das](https://bioengineeringlab.github.io/islamlab.lboro/team/tamoghna-das/)** | Computational bioengineering, AI/ML, digital twins & cell factory modelling | [GitHub](https://github.com/Tamoghna12) · [Google Scholar](https://scholar.google.com/citations?user=fnuuBMwAAAAJ&hl=en) · [LinkedIn](https://www.linkedin.com/in/tamoghnadas12/) |
 
 ---
 
@@ -71,7 +71,7 @@ We work at the interface of mechanistic modelling, data science, and experimenta
 
 We welcome enquiries from **prospective PhD students, postdoctoral fellows, visiting researchers, and academic or industrial collaborators** working across metabolic engineering, synthetic biology, bioinformatics, and computational modelling.
 
-- **General enquiries & collaborations:** Reach us directly via [bioengineeringlab.github.io/#contact](https://bioengineeringlab.github.io/#contact) or Dr Ahsan Islam's [Loughborough University staff profile](https://www.lboro.ac.uk/departments/chemical/staff/ahsan-islam/).
+- **General enquiries & collaborations:** Reach us directly via [bioengineeringlab.github.io/islamlab.lboro/#contact](https://bioengineeringlab.github.io/islamlab.lboro/#contact) or Dr Ahsan Islam's [Loughborough University staff profile](https://www.lboro.ac.uk/departments/chemical/staff/ahsan-islam/).
 - **Official lab GitHub portal:** [github.com/bioengineeringlab](https://github.com/bioengineeringlab)
 
 ---
@@ -88,7 +88,7 @@ This site is built as a fast, accessible, static-first web application:
 ```sh
 npm install
 npm test          # Run content integrity & regression checks
-npm run dev       # Local dev server at http://localhost:4321
+npm run dev       # Local dev server at http://localhost:4321/islamlab.lboro
 npm run build     # Test, build static site to dist/, and index with Pagefind
 npm run preview   # Preview the production build locally
 ```
@@ -137,7 +137,7 @@ PUBLIC_CONTACT_ENDPOINT=https://formspree.io/f/your-form-id
 
 ## Deployment
 
-Pushes to `main` automatically run content integrity tests, build the static site with Pagefind search indexing, and deploy to [https://bioengineeringlab.github.io/](https://bioengineeringlab.github.io/) via GitHub Actions (`.github/workflows/deploy.yml`).
+Pushes to `main` automatically run content integrity tests, build the static site with Pagefind search indexing, and deploy to [https://bioengineeringlab.github.io/islamlab.lboro/](https://bioengineeringlab.github.io/islamlab.lboro/) via GitHub Actions (`.github/workflows/deploy.yml`).
 
 ## Open Science, Licence & Citation
 
@@ -149,6 +149,6 @@ For research code and datasets, please also cite the accompanying peer-reviewed 
 
 <div align="center">
 
-**[bioengineeringlab.github.io](https://bioengineeringlab.github.io/)** · Department of Chemical Engineering, Loughborough University, UK
+**[bioengineeringlab.github.io/islamlab.lboro](https://bioengineeringlab.github.io/islamlab.lboro/)** · Department of Chemical Engineering, Loughborough University, UK
 
 </div>
